@@ -111,6 +111,15 @@ export async function getSavedWords(wordIds) {
 }
 
 /**
+ * Gets the HSK levels for the user
+ * 
+ * @returns {Promise<object>}
+ */
+export async function getHskLevels() {
+    return await request('/words/learning/hsk-levels', 'GET');
+}
+
+/**
  * Segments a piece of Mandarin text into individual words
  * 
  * @param {string | Array<string>} text The text to segment

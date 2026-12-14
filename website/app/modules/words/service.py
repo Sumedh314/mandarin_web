@@ -235,6 +235,54 @@ def get_low_words(session: Session, user_id: int, threshold: int):
     return repository.get_low_words(session, user_id, threshold)
 
 
+def calculate_hsk_percentage(
+    session: Session,
+    user_id: int,
+    hsk_standard: str,
+    hsk_level: int,
+    proficiency_levels: list[int]
+):
+    """Get percentage of words at a proficiency for an HSK level."""
+    select_words_count = repository.get_hsk_levels_count(
+        session,
+        user_id,
+        hsk_standard,
+        hsk_level,
+        proficiency_levels
+    )
+    total_words_count = repository.get_total_hsk_words_count(
+        session,
+        hsk_standard,
+        hsk_level
+    )
+
+    return select_words_count / total_words_count * 100
+
+
+def calculate_all_hsk_percentages(session: Session, user_id: int):
+    """Get the percentages of words by HSK level and proficiency."""
+    hsk_percentages = {}
+    for hsk_standard in ['old', 'new']:
+        hsk_percentages[hsk_standard] = {}
+        for hsk_level in range(1, 7 if hsk_standard == 'old' else 8):
+            hsk_percentages[hsk_standard][hsk_level] = {}
+            for block, levels in {'learning': [1, 2], 'mastered': [3]}.items():
+                percentage = calculate_hsk_percentage(
+                    session,
+                    user_id,
+                    hsk_standard,
+                    hsk_level,
+                    levels
+                )
+                hsk_percentages[hsk_standard][hsk_level][block] = percentage
+            hsk_percentages[hsk_standard][hsk_level]['total'] = (
+                hsk_percentages[hsk_standard][hsk_level]['learning'] +
+                hsk_percentages[hsk_standard][hsk_level]['mastered']
+            )
+
+    return hsk_percentages
+
+
 # LANGUAGE PROCESSING
 
 

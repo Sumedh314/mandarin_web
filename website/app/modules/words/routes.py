@@ -112,6 +112,15 @@ def toggle_word_saved(learning_word_id: int):
     return jsonify(saved), 200
 
 
+@words_bp.get('/learning/hsk-levels')
+@jwt_required()
+def get_hsk_levels():
+    """Get the HSK levels of all the words in the database."""
+    user_id = int(get_jwt_identity())
+    hsk_levels = service.calculate_all_hsk_percentages(db.session, user_id)
+    return jsonify(hsk_levels), 200
+
+
 # LANGAUGE PROCESSING
 
 

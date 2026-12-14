@@ -1,3 +1,4 @@
+import { getHskLevels } from "../../api/routes.js";
 import {
     state,
     practiceArea,
@@ -76,9 +77,21 @@ export function updateWordUnderlines(wordToUpdate) {
  * Updates the table with percent of HSK words user knows
  */
 export async function updateHskLevels() {
-    const hskPercentages = await fetchHskPercentages();
+    const hskPercentages = await getHskLevels();
 
-    for (let level in hskPercentages) {
-        document.getElementById(level).innerHTML = hskPercentages[level];
+    console.log(hskPercentages);
+
+    for (const standard of ['old', 'new']) {
+        for (const level of ['1', '2', '3', '4', '5', '6', '7']) {
+            for (const block of ['learning', 'mastered', 'total']) {
+                const elementId = `${standard}-hsk-${level}-${block}-percent`;
+                const element = document.getElementById(elementId);
+
+                if (element) {
+                    console.log(`Updating ${elementId} with ${hskPercentages[standard][level][block]}`);
+                    element.textContent = Math.round(hskPercentages[standard][level][block] * 100) / 100 + '%';
+                }
+            }
+        }
     }
 }

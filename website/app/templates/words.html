@@ -16,45 +16,81 @@
 <div id="hsk-progress">
     <table id="hsk-table">
         <tr>
-            <th>HSK Level</th>
-            <th>Old Levels %</th>
-            <th>New Levels %</th>
+            <th rowspan="2">HSK Level</th>
+            <th colspan="3">Old Levels %</th>
+            <th colspan="3">New Levels %</th>
+        </tr>
+        <tr>
+            <td>Learning</td>
+            <td>Mastered</td>
+            <td>Total</td>
+            <td>Learning</td>
+            <td>Mastered</td>
+            <td>Total</td>
         </tr>
         <tr>
             <td>HSK 1</td>
-            <td id="old-hsk-1-percent"></td>
-            <td id="new-hsk-1-percent"></td>
+            <td id="old-hsk-1-learning-percent"></td>
+            <td id="old-hsk-1-mastered-percent"></td>
+            <td id="old-hsk-1-total-percent"></td>
+            <td id="new-hsk-1-learning-percent"></td>
+            <td id="new-hsk-1-mastered-percent"></td>
+            <td id="new-hsk-1-total-percent"></td>
         </tr>
         <tr>
             <td>HSK 2</td>
-            <td id="old-hsk-2-percent"></td>
-            <td id="new-hsk-2-percent"></td>
+            <td id="old-hsk-2-learning-percent"></td>
+            <td id="old-hsk-2-mastered-percent"></td>
+            <td id="old-hsk-2-total-percent"></td>
+            <td id="new-hsk-2-learning-percent"></td>
+            <td id="new-hsk-2-mastered-percent"></td>
+            <td id="new-hsk-2-total-percent"></td>
         </tr>
         <tr>
             <td>HSK 3</td>
-            <td id="old-hsk-3-percent"></td>
-            <td id="new-hsk-3-percent"></td>
+            <td id="old-hsk-3-learning-percent"></td>
+            <td id="old-hsk-3-mastered-percent"></td>
+            <td id="old-hsk-3-total-percent"></td>
+            <td id="new-hsk-3-learning-percent"></td>
+            <td id="new-hsk-3-mastered-percent"></td>
+            <td id="new-hsk-3-total-percent"></td>
         </tr>
         <tr>
             <td>HSK 4</td>
-            <td id="old-hsk-4-percent"></td>
-            <td id="new-hsk-4-percent"></td>
+            <td id="old-hsk-4-learning-percent"></td>
+            <td id="old-hsk-4-mastered-percent"></td>
+            <td id="old-hsk-4-total-percent"></td>
+            <td id="new-hsk-4-learning-percent"></td>
+            <td id="new-hsk-4-mastered-percent"></td>
+            <td id="new-hsk-4-total-percent"></td>
         </tr>
         <tr>
             <td>HSK 5</td>
-            <td id="old-hsk-5-percent"></td>
-            <td id="new-hsk-5-percent"></td>
+            <td id="old-hsk-5-learning-percent"></td>
+            <td id="old-hsk-5-mastered-percent"></td>
+            <td id="old-hsk-5-total-percent"></td>
+            <td id="new-hsk-5-learning-percent"></td>
+            <td id="new-hsk-5-mastered-percent"></td>
+            <td id="new-hsk-5-total-percent"></td>
         </tr>
         <tr>
             <td>HSK 6</td>
-            <td id="old-hsk-6-percent"></td>
-            <td id="new-hsk-6-percent"></td>
+            <td id="old-hsk-6-learning-percent"></td>
+            <td id="old-hsk-6-mastered-percent"></td>
+            <td id="old-hsk-6-total-percent"></td>
+            <td id="new-hsk-6-learning-percent"></td>
+            <td id="new-hsk-6-mastered-percent"></td>
+            <td id="new-hsk-6-total-percent"></td>
         </tr>
         <tr>
             <td>HSK 7-9</td>
-            <td id="old-hsk-7-percent">N/A</td>
-            <td id="new-hsk-7-percent"></td>
+            <td id="old-hsk-7-percent" colspan="3">N/A</td>
+            <td id="new-hsk-7-learning-percent"></td>
+            <td id="new-hsk-7-mastered-percent"></td>
+            <td id="new-hsk-7-total-percent"></td>
         </tr>
     </table>
 </div>
+
+<script src="{{url_for('static', filename='scripts/words/words.js')}}" type="module"></script>
 {% endblock %}

@@ -127,3 +127,26 @@ def get_low_words(session: Session, user_id: int, threshold: int):
         .having(func.count(Sentence.id) < threshold)
     )
     return session.scalars(statement).all()
+
+
+def get_hsk_levels_count(session: Session, user_id: int, hsk_standard: str, hsk_level: int, proficiency_levels: list[int]):
+    """Get the count of words for a user by HSK level and proficiency."""
+    statement = (
+        select(func.count(LearningWord.id))
+        .join(LearningWord.original_word)
+        .where(
+            LearningWord.user_id == user_id,
+            LearningWord.proficiency.in_(proficiency_levels),
+            getattr(Word, f'hsk_{hsk_standard}_level') == hsk_level
+        )
+    )
+    return session.scalar(statement)
+
+
+def get_total_hsk_words_count(session: Session, hsk_standard: str, hsk_level: int):
+    """Get the total count of words in the database by HSK level."""
+    statement = (
+        select(func.count(Word.id))
+        .where(getattr(Word, f'hsk_{hsk_standard}_level') == hsk_level)
+    )
+    return session.scalar(statement)
