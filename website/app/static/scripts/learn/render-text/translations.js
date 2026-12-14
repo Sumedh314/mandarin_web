@@ -27,8 +27,10 @@ export async function printWordDefinitions(wordId, text) {
         console.log(allForms);
         mainWordInfo.innerHTML = `${text}<br>${[...allForms.pinyin].join('; ')}<br>${[...allForms.translations].join('; ')}`;
 
-        supplementalWordInfo.innerHTML = `Proficiency: ${wordData.proficiency}<br>HSK 2.0 level: ${wordData.hsk_old_level}<br>HSK 3.0 level: ${wordData.hsk_new_level}<br>
-                                        Radical: ${wordData.radical}<br>`;
+        supplementalWordInfo.innerHTML = `Proficiency: ${wordData.proficiency}<br>
+                                          HSK 2.0 level: ${wordData.hsk_old_level}<br>
+                                          HSK 3.0 level: ${wordData.hsk_new_level}<br>
+                                          Radical: ${wordData.radical}<br>`;
     }
     else {
         console.log('printing new word')

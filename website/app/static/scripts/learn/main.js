@@ -1,4 +1,4 @@
-import { addFlashcard, addTranscript, addVideo, checkIfVideoExists, checkIfVideoExistsForUser, deleteFlashcard, getNewTranscript, getTranscript, getTranscriptFromDatabase, getVideoLastIndex, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels } from "../api/routes.js";
+import { addFlashcard, addTranscript, addVideo, checkIfVideoExists, checkIfVideoExistsForUser, deleteFlashcard, getNewTranscript, getTranscript, getTranscriptFromDatabase, getVideoLastIndex, getWordIds, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels } from "../api/routes.js";
 import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewWordsButton, ratingSelectionArea, practiceAreaContainer, videoLocation, showPracticeAndTranslationsArea, videoTitle } from "../document-areas.js";
 import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards } from "./practice-words.js";
 import { addDoneButton, printText, printTranscript } from "./render-text/practice-area.js";
@@ -16,10 +16,20 @@ import { videoReady } from "./video/video-states.js";
 async function handleWordClick(event) {
     console.log('clicked');
 
-    // If the user highlighted something, print its translation and pinyin
-    if (window.getSelection().toString() != '') {
+    // If the user highlighted something, print its information if the word is in
+    // the database, otherwise print just its translations and pinyin
+    const text = window.getSelection().toString();
+    if (text != '') {
         console.log('highlighted');
-        await printTextDefinitions(window.getSelection().toString());
+
+        // Check if word is in the database
+        const [wordId] = Object.values(await getWordIds([text]));
+        if (wordId != null) {
+            await printWordDefinitions(wordId, text);
+        }
+        else {
+            await printTextDefinitions(text);
+        }
     }
 
     // If the user clicked a word
@@ -64,7 +74,7 @@ async function handleWordClick(event) {
 
     // Toggle video if the user clicked in the transcript area but not on a word
     else if (state.transcriptShowing) {
-        pauseIfPlayOtherwise(state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING || window.getSelection().toString() != '');
+        pauseIfPlayOtherwise(state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING || text != '');
     }
 }
 
