@@ -112,6 +112,22 @@ def toggle_word_saved(learning_word_id: int):
     return jsonify(saved), 200
 
 
+@words_bp.get('/learning/<int:learning_word_id>/times-clicked')
+@jwt_required()
+def get_times_clicked(learning_word_id: int):
+    """Get the times clicked for a learning word."""
+    times_clicked = service.get_times_clicked(db.session, learning_word_id)
+    return jsonify(times_clicked), 200
+
+
+@words_bp.patch(('/learning/<int:learning_word_id>/increment-times-clicked'))
+@jwt_required()
+def increment_times_clicked(learning_word_id: int):
+    """Increment the times clicked for a learning word."""
+    times_clicked = service.increment_times_clicked(db.session, learning_word_id)
+    return jsonify(times_clicked), 200
+
+
 @words_bp.get('/learning/hsk-levels')
 @jwt_required()
 def get_hsk_levels():

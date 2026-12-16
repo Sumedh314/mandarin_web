@@ -1,6 +1,6 @@
-import { addFlashcard, addTranscript, addVideo, checkIfVideoExists, checkIfVideoExistsForUser, deleteFlashcard, getNewTranscript, getTranscript, getTranscriptFromDatabase, getVideoLastIndex, getWordIds, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels } from "../api/routes.js";
-import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewWordsButton, ratingSelectionArea, practiceAreaContainer, videoLocation, showPracticeAndTranslationsArea, videoTitle } from "../document-areas.js";
-import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards } from "./practice-words.js";
+import { addFlashcard, deleteFlashcard, getTranscript, getVideoLastIndex, getWordIds, getWordTimesClicked, incrementWordTimesClicked, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels } from "../api/routes.js";
+import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewWordsButton, ratingSelectionArea, practiceAreaContainer, showPracticeAndTranslationsArea, videoTitle } from "../document-areas.js";
+import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards, toggleWordSavedAndUI } from "./practice-words.js";
 import { addDoneButton, printText, printTranscript } from "./render-text/practice-area.js";
 import { printTextDefinitions, printWordDefinitions } from "./render-text/translations.js";
 import { updateLocationMarker, updateWordColors, updateWordUnderlines } from "./render-text/update-progress.js";
@@ -21,6 +21,7 @@ async function handleWordClick(event) {
     const text = window.getSelection().toString();
     if (text != '') {
         console.log('highlighted');
+        pauseIfPlayOtherwise(state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING);
 
         // Check if word is in the database
         const [wordId] = Object.values(await getWordIds([text]));
@@ -33,20 +34,22 @@ async function handleWordClick(event) {
     }
 
     // If the user clicked a word
-    else if (event.target.hasAttribute('data-word')) {
+    else if (event.target.hasAttribute('data-word') || event.target.hasAttribute('data-action')) {
         console.log('clicked word');
+        const doneButtonClicked = event.target.hasAttribute('data-action') && event.target.dataset.action == 'final-word';
         let currentIndex = parseInt(event.target.dataset.index, 10);
-        // updateHskLevels();
         
         if (state.transcriptShowing) {
             state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
-            pauseIfPlayOtherwise(state.clickedWord != event.target.dataset.word || state.clickedWord == event.target.dataset.word && state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING);
+            setTimeout(() => {
+                pauseIfPlayOtherwise(state.clickedWord != event.target.dataset.word || state.clickedWord == event.target.dataset.word && state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING);
+            }, 80); // Small delay to allow animation frames to continue to highlight new current line
         }
         
         if (state.lastIndex != currentIndex && state.clickedWord != event.target.dataset.word) {
             const wordElements = practiceArea.getElementsByTagName('span');
             const wordsToUpdate = formatWordsToUpdate(wordElements, state.lastIndex, currentIndex);
-            const proficiencyLevels = await updateWordProficiencyLevels(wordsToUpdate.previousWords, wordsToUpdate.currentWord);
+            const proficiencyLevels = await updateWordProficiencyLevels(wordsToUpdate.previousWords, doneButtonClicked ? null : wordsToUpdate.currentWord);
             updateWordColors(proficiencyLevels);
         }
         
@@ -57,14 +60,24 @@ async function handleWordClick(event) {
         if (state.transcriptShowing) {
             await updateVideoLastIndex(state.videoId, state.lastIndex);
         }
+
+        if (doneButtonClicked) {
+            state.lastIndex -= 1;
+        }
         updateLocationMarker();
 
         state.clickedWord = event.target.dataset.word;
         state.clickedWordElement = event.target;
         
-        console.log('printing definitions', event.target.dataset.id, event.target.dataset.word);
-        await printWordDefinitions(event.target.dataset.id, event.target.dataset.word);
-        console.log('done printing');
+        if (!doneButtonClicked) {
+            console.log('printing definitions', event.target.dataset.id, event.target.dataset.word);
+            await printWordDefinitions(event.target.dataset.id, event.target.dataset.word);
+            const timesClicked = await incrementWordTimesClicked(event.target.dataset.id);
+            if (timesClicked == 5) {
+                await toggleWordSavedAndUI(event.target.dataset.id);
+            }
+            console.log('done printing');
+        }
     }
 
     // If the user clicked a timestamp, move the video to that timestamp
@@ -150,17 +163,8 @@ async function handleKeyPress(event) {
         }
 
         const wordId = state.clickedWordElement.dataset.id;
-        
-        await toggleWordSaved(wordId);
-        updateWordUnderlines(state.clickedWord);
 
-        if (await checkIfWordSaved(wordId)) {
-            await addFlashcard(wordId);
-        }
-        else {
-            await deleteFlashcard(wordId);
-        }
-        await showNumDueCards();
+        await toggleWordSavedAndUI(wordId);
     }
 }
 

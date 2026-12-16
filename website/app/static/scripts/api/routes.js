@@ -111,6 +111,26 @@ export async function getSavedWords(wordIds) {
 }
 
 /**
+ * Increments the times clicked for a learning word
+ * 
+ * @param {number} wordId The word to increment times clicked for
+ * @returns {Promise<number>} The updated times clicked count
+ */
+export async function incrementWordTimesClicked(wordId) {
+    return await request(`/words/learning/${encodeURIComponent(wordId)}/increment-times-clicked`, 'PATCH');
+}
+
+/**
+ * Gets the times clicked for a learning word
+ *
+ * @param {number} wordId The word to get times clicked for
+ * @returns {Promise<number>} The times clicked count
+ */
+export async function getWordTimesClicked(wordId) {
+    return await request(`/words/learning/${encodeURIComponent(wordId)}/times-clicked`, 'GET');
+}
+
+/**
  * Gets the HSK levels for the user
  * 
  * @returns {Promise<object>}

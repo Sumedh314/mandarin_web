@@ -73,6 +73,7 @@ class LearningWord(db.Model):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     proficiency: Mapped[int] = mapped_column(default=0, index=True)
+    times_clicked: Mapped[int] = mapped_column(default=0)
     saved: Mapped[bool] = mapped_column(default=False)
 
     user_id: Mapped[int] = mapped_column(

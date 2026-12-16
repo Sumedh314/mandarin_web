@@ -1,8 +1,8 @@
-import { deleteSentence, getDueFlashcards, getNextDueFlashcard, getReviewIntervals, getSentence, getWordData, reviewFlashcard, updateFlashcard } from "../api/routes.js";
+import { addFlashcard, deleteFlashcard, deleteSentence, getDueFlashcards, getNextDueFlashcard, getReviewIntervals, getSentence, getWordData, reviewFlashcard, toggleWordSaved, updateFlashcard } from "../api/routes.js";
 import { numDueWordsCounter, ratingAgainTime, ratingEasyTime, ratingGoodTime, ratingHardTime, ratingSelectionArea, state, practiceAreaContainer, showPracticeAndTranslationsArea } from "../document-areas.js";
-import { clearPracticeAreaContainer, printText } from "./render-text/practice-area.js";
+import { addDoneButton, clearPracticeAreaContainer, printText } from "./render-text/practice-area.js";
 import { formatSeconds } from "../utils.js";
-import { updateLocationMarker } from "./render-text/update-progress.js";
+import { updateLocationMarker, updateWordUnderlines } from "./render-text/update-progress.js";
 
 /**
  * Allows user to review the next flashcard
@@ -30,7 +30,8 @@ export async function showNextCard() {
 
     const sentence = await getSentence(state.flashcardWordId);
 
-    await printText(sentence, true, true);
+    const wordIndex = await printText(sentence, true, true);
+    addDoneButton(wordIndex);
     state.flashcardSentence = sentence;
     
     const reviewTimes = await getReviewIntervals(state.flashcardWordId);
@@ -94,10 +95,28 @@ export async function showNumDueCards() {
  * Check if the user has saved a word or not.
  * 
  * @param {number} wordId The ID of the word
- * @returns {boolean} Whether or not the word is saved.
+ * @returns {Promise<boolean>} Whether or not the word is saved.
  */
 export async function checkIfWordSaved(wordId) {
     const data = await getWordData(wordId);
     console.log(data);
     return data.saved;
+}
+
+/**
+ * Toggles whether or not a word is saved and updates the UI.
+ * 
+ * @param {number} wordId The ID of the word
+ */
+export async function toggleWordSavedAndUI(wordId) {
+    await toggleWordSaved(wordId);
+    updateWordUnderlines(state.clickedWord);
+
+    if (await checkIfWordSaved(wordId)) {
+        await addFlashcard(wordId);
+    }
+    else {
+        await deleteFlashcard(wordId);
+    }
+    await showNumDueCards();
 }

@@ -109,6 +109,7 @@ def get_learning_word_data(session: Session, learning_word_id: int):
     original_word_data = get_word_data(session, learning_word.original_word.id)
     learning_word_user_data = {
         'proficiency': learning_word.proficiency,
+        'times_clicked': learning_word.times_clicked,
         'saved': learning_word.saved
     }
     return learning_word_user_data | original_word_data
@@ -148,7 +149,7 @@ def get_proficiency_levels(session: Session, learning_word_ids: list[int]):
 def calculate_new_proficiency_levels(
     session: Session,
     previous_word_ids: list[int],
-    current_word_id: int
+    current_word_id: int | None
 ):
     """Calculates what the new proficiency levels should be.
     
@@ -156,10 +157,9 @@ def calculate_new_proficiency_levels(
     proficiency is set to three. Otherwise, the proficiency increases
     by one (unless it was already three).
     
-    For the current word, if the
-    previous proficiency was zero, the new proficiency is set to one.
-    Otherwise, the proficiency decreases by one if it was previously
-    greater than one.
+    For the optional current word, if the previous proficiency was
+    zero, the new proficiency is set to one. Otherwise, the
+    proficiency decreases by one if it was previously greater than one.
     
     Arguments:
         session (sqlalchemy.orm.Session): The database session.
@@ -176,10 +176,6 @@ def calculate_new_proficiency_levels(
         session,
         previous_word_ids
     )
-    current_word_proficiency_level_by_id = get_proficiency_levels(
-        session,
-        [current_word_id]
-    )
 
     new_proficiency_levels = {}
     for id, proficiency in previous_words_proficiency_levels_by_id.items():
@@ -189,12 +185,17 @@ def calculate_new_proficiency_levels(
             proficiency += 1
         new_proficiency_levels[id] = proficiency
     
-    proficiency = current_word_proficiency_level_by_id[current_word_id]
-    if proficiency == 0:
-        proficiency = 1
-    elif proficiency > 1:
-        proficiency -= 1
-    new_proficiency_levels[current_word_id] = proficiency
+    if current_word_id is not None:
+        current_word_proficiency_level_by_id = get_proficiency_levels(
+            session,
+            [current_word_id]
+        )
+        proficiency = current_word_proficiency_level_by_id[current_word_id]
+        if proficiency == 0:
+            proficiency = 1
+        elif proficiency > 1:
+            proficiency -= 1
+        new_proficiency_levels[current_word_id] = proficiency
 
     return new_proficiency_levels
 
@@ -209,7 +210,7 @@ def update_proficiency_levels(session: Session, proficiency_levels: dict[int, in
 def calculate_and_update_proficiency_levels(
     session: Session,
     previous_word_ids: list[int],
-    current_word_id: int
+    current_word_id: int | None
 ):
     """Calculate and update new proficiency levels."""
     new_proficiency_levels = calculate_new_proficiency_levels(
@@ -233,6 +234,20 @@ def toggle_word_saved(session: Session, learning_word_id: int):
 def get_low_words(session: Session, user_id: int, threshold: int):
     """Get words that have fewer than the given amount of sentences."""
     return repository.get_low_words(session, user_id, threshold)
+
+
+def get_times_clicked(session: Session, learning_word_id: int):
+    """Get the times clicked for a learning word."""
+    learning_word = repository.get_learning_word_by_id(session, learning_word_id)
+    return learning_word.times_clicked
+
+
+def increment_times_clicked(session: Session, learning_word_id: int):
+    """Increment the times clicked for a learning word."""
+    learning_word = repository.get_learning_word_by_id(session, learning_word_id)
+    learning_word.times_clicked += 1
+    session.commit()
+    return learning_word.times_clicked
 
 
 def calculate_hsk_percentage(
