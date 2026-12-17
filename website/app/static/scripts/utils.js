@@ -62,7 +62,7 @@ export function formatWordsToUpdate(wordElements, lastIndex, currentIndex) {
 
     for (const word of wordElements) {
         if (word.hasAttribute('data-index')) {
-            let wordIndex = parseInt(word.dataset.index);
+            const wordIndex = parseInt(word.dataset.index);
 
             if (wordIndex < currentIndex) {
                 if (wordIndex > lastIndex) {
@@ -98,6 +98,22 @@ export function filterText(segmentedText) {
         }
     }
     return filteredText;
+}
+
+/**
+ * Get the YouTube video ID from a given link.
+ * 
+ * @param {string} link URL for video that includes video ID
+ * @returns {string} Video ID from the given link
+ */
+export function getVideoIdFromLink(link) {
+    const url = new URL(link);
+
+    if (url.hostname === 'youtu.be' || url.hostname.endsWith('.youtu.be')) {
+        return url.pathname.split('/').filter(Boolean)[0] || null;
+    }
+
+    return url.searchParams.get('v');
 }
 
 /**

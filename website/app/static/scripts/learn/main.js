@@ -4,7 +4,7 @@ import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards, toggleWo
 import { addDoneButton, printText, printTranscript } from "./render-text/practice-area.js";
 import { printTextDefinitions, printWordDefinitions } from "./render-text/translations.js";
 import { updateLocationMarker, updateWordColors, updateWordUnderlines } from "./render-text/update-progress.js";
-import { formatWordsToUpdate } from "../utils.js";
+import { formatWordsToUpdate, getVideoIdFromLink } from "../utils.js";
 import { embedVideo, findTimestamp, pauseIfPlayOtherwise, removeVideo, showVideo, toggleVideo } from "./video/modifying-video.js";
 import { videoReady } from "./video/video-states.js";
 
@@ -21,7 +21,10 @@ async function handleWordClick(event) {
     const text = window.getSelection().toString();
     if (text != '') {
         console.log('highlighted');
-        pauseIfPlayOtherwise(state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING);
+        if (state.transcriptShowing) {
+            state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
+            pauseIfPlayOtherwise(true);
+        }
 
         // Check if word is in the database
         const [wordId] = Object.values(await getWordIds([text]));
@@ -37,16 +40,17 @@ async function handleWordClick(event) {
     else if (event.target.hasAttribute('data-word') || event.target.hasAttribute('data-action')) {
         console.log('clicked word');
         const doneButtonClicked = event.target.hasAttribute('data-action') && event.target.dataset.action == 'final-word';
-        let currentIndex = parseInt(event.target.dataset.index, 10);
+
+        const wordId = event.target.dataset.id;
+        const wordText = event.target.dataset.word;
+        const currentIndex = parseInt(event.target.dataset.index, 10);
         
         if (state.transcriptShowing) {
             state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
-            setTimeout(() => {
-                pauseIfPlayOtherwise(state.clickedWord != event.target.dataset.word || state.clickedWord == event.target.dataset.word && state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING);
-            }, 80); // Small delay to allow animation frames to continue to highlight new current line
+            pauseIfPlayOtherwise(state.clickedWord != wordText || state.clickedWord == wordText && state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING);
         }
         
-        if (state.lastIndex != currentIndex && state.clickedWord != event.target.dataset.word) {
+        if (state.lastIndex != currentIndex && state.clickedWord != wordText) {
             const wordElements = practiceArea.getElementsByTagName('span');
             const wordsToUpdate = formatWordsToUpdate(wordElements, state.lastIndex, currentIndex);
             const proficiencyLevels = await updateWordProficiencyLevels(wordsToUpdate.previousWords, doneButtonClicked ? null : wordsToUpdate.currentWord);
@@ -62,19 +66,19 @@ async function handleWordClick(event) {
         }
 
         if (doneButtonClicked) {
-            state.lastIndex -= 1;
+            state.lastIndex--;
         }
         updateLocationMarker();
 
-        state.clickedWord = event.target.dataset.word;
+        state.clickedWord = wordText;
         state.clickedWordElement = event.target;
         
         if (!doneButtonClicked) {
-            console.log('printing definitions', event.target.dataset.id, event.target.dataset.word);
-            await printWordDefinitions(event.target.dataset.id, event.target.dataset.word);
-            const timesClicked = await incrementWordTimesClicked(event.target.dataset.id);
-            if (timesClicked == 5) {
-                await toggleWordSavedAndUI(event.target.dataset.id);
+            console.log('printing definitions', wordId, wordText);
+            await printWordDefinitions(wordId, wordText);
+            const timesClicked = await incrementWordTimesClicked(wordId);
+            if (timesClicked == 5 && !await checkIfWordSaved(wordId)) {
+                await toggleWordSavedAndUI(wordId);
             }
             console.log('done printing');
         }
@@ -180,8 +184,7 @@ export async function loadVideoAndTranscript() {
     
     // Embed video
     const link = document.getElementById('link-entry').value;
-    const originalLink = new URL(link);
-    const videoId = originalLink.searchParams.get('v');
+    const videoId = getVideoIdFromLink(link);
     embedVideo(videoId);
     state.videoId = videoId;
     

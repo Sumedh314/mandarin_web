@@ -1,5 +1,5 @@
-import { mainWordInfo, supplementalWordInfo, translationArea } from "../../document-areas.js";
-import { getTextPinyin, getWordData, getWordPinyin, segmentText, translateText, updateWord } from "../../api/routes.js";
+import { mainWordInfo, supplementalWordInfo } from "../../document-areas.js";
+import { getTextPinyin, getWordData, segmentText, translateText } from "../../api/routes.js";
 
 const LOADING_SIGN = 'Loading...';
 
@@ -28,6 +28,7 @@ export async function printWordDefinitions(wordId, text) {
         mainWordInfo.innerHTML = `${text}<br>${[...allForms.pinyin].join('; ')}<br>${[...allForms.translations].join('; ')}`;
 
         supplementalWordInfo.innerHTML = `Proficiency: ${wordData.proficiency}<br>
+                                          Times Clicked: ${wordData.times_clicked}<br>
                                           HSK 2.0: level ${wordData.hsk_old_level}<br>
                                           HSK 3.0: level ${wordData.hsk_new_level}<br>
                                           Radical: ${wordData.radical}<br>`;
@@ -38,7 +39,9 @@ export async function printWordDefinitions(wordId, text) {
         const translation = await translateText(text);
 
         mainWordInfo.innerHTML = `${text}<br>${pinyin}<br>${translation}`;
-        supplementalWordInfo.innerHTML = `Proficiency: ${wordData.proficiency}<br>Word not in HSK standard`;
+        supplementalWordInfo.innerHTML = `Proficiency: ${wordData.proficiency}<br>
+                                          Times Clicked: ${wordData.times_clicked}<br>
+                                          Word not in HSK standard`;
     }
 }
 
