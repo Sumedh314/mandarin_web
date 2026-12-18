@@ -1,5 +1,5 @@
-import { addFlashcard, deleteFlashcard, getTranscript, getVideoLastIndex, getWordIds, getWordTimesClicked, incrementWordTimesClicked, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels } from "../api/routes.js";
-import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewWordsButton, ratingSelectionArea, practiceAreaContainer, showPracticeAndTranslationsArea, videoTitle } from "../document-areas.js";
+import { addFlashcard, addWords, deleteFlashcard, getTranscript, getVideoLastIndex, getWordIds, getWordTimesClicked, incrementWordTimesClicked, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels, wordInHsk } from "../api/routes.js";
+import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewFlashcardsButton, ratingSelectionArea, practiceAreaContainer, showPracticeAndTranslationsArea, videoTitle, locationMarker } from "../document-areas.js";
 import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards, toggleWordSavedAndUI } from "./practice-words.js";
 import { addDoneButton, printText, printTranscript } from "./render-text/practice-area.js";
 import { printTextDefinitions, printWordDefinitions } from "./render-text/translations.js";
@@ -27,8 +27,10 @@ async function handleWordClick(event) {
         }
 
         // Check if word is in the database
-        const [wordId] = Object.values(await getWordIds([text]));
-        if (wordId != null) {
+        if (await wordInHsk(text)) {
+            await addWords([text]);
+            const [wordId] = Object.values(await getWordIds([text]));
+            console.log('wordId: ', wordId);
             await printWordDefinitions(wordId, text);
         }
         else {
@@ -46,7 +48,7 @@ async function handleWordClick(event) {
         const currentIndex = parseInt(event.target.dataset.index, 10);
         
         if (state.transcriptShowing) {
-            state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
+            // state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
             pauseIfPlayOtherwise(state.clickedWord != wordText || state.clickedWord == wordText && state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING);
         }
         
@@ -75,8 +77,9 @@ async function handleWordClick(event) {
         
         if (!doneButtonClicked) {
             console.log('printing definitions', wordId, wordText);
-            await printWordDefinitions(wordId, wordText);
             const timesClicked = await incrementWordTimesClicked(wordId);
+            await printWordDefinitions(wordId, wordText);
+
             if (timesClicked == 5 && !await checkIfWordSaved(wordId)) {
                 await toggleWordSavedAndUI(wordId);
             }
@@ -194,6 +197,13 @@ export async function loadVideoAndTranscript() {
         await printTranscript(transcript);
         state.transcriptShowing = true;
         updateLocationMarker();
+
+        console.log(Number(locationMarker.parentElement.dataset.timestamp));
+        
+        while (!videoReady()) {
+            await new Promise(resolve => setTimeout(resolve, 100));
+        }
+        state.videoPlayer.seekTo(Number(locationMarker.parentElement.dataset.timestamp), true);
     }
     else {
         await printText('No transcript found');
@@ -234,7 +244,7 @@ textEntry.addEventListener('keypress', event => event.key === 'Enter' && printUs
 videoButton.addEventListener('click', loadVideoAndTranscript);
 linkEntry.addEventListener('keypress', event => event.key === 'Enter' && loadVideoAndTranscript(event));
 
-reviewWordsButton.addEventListener('click', showNextCard);
+reviewFlashcardsButton.addEventListener('click', showNextCard);
 
 practiceArea.addEventListener('click', handleWordClick);
 

@@ -12,7 +12,7 @@ const LOADING_SIGN = 'Loading...';
 export async function printWordDefinitions(wordId, text) {
     mainWordInfo.textContent = LOADING_SIGN;
     const wordData = await getWordData(wordId);
-    if (wordData.hsk_old_level !== null && wordData.hsk_new_level !== null) {
+    if (wordData.hsk_old_level !== null || wordData.hsk_new_level !== null) {
         console.log(wordData);
         let allForms = {};
         for (let key in wordData.forms[0]) {

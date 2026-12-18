@@ -33,6 +33,14 @@ def update_word(word_id: int):
     return jsonify(word.id), 200
 
 
+@words_bp.get('/check/<word>')
+@jwt_required()
+def check_word_in_hsk(word: str):
+    """Check if a word is in the HSK standard."""
+    in_hsk = service.check_word_in_hsk(db.session, word)
+    return jsonify(in_hsk), 200
+
+
 @words_bp.post('/learning')
 @jwt_required()
 def add_learning_words():

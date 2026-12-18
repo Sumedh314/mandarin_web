@@ -36,6 +36,16 @@ export async function addWords(words) {
 }
 
 /**
+ * Checks if a word is in the HSK standard
+ * 
+ * @param {string} word The word to check
+ * @returns {Promise<boolean>} Whether or not the word is in the HSK standard
+ */
+export async function wordInHsk(word) {
+    return await request(`/words/check/${encodeURIComponent(word)}`, 'GET');
+}
+
+/**
  * Get all the data of a word.
  * 
  * @param {number} wordId The ID of the word

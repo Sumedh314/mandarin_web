@@ -140,6 +140,11 @@ def get_word_data(session: Session, word_id: int):
     }
 
 
+def check_word_in_hsk(session: Session, word: str):
+    """Check if a word is in the HSK standard."""
+    return repository.get_word_ids_by_texts(session, [word]) != []
+
+
 def get_proficiency_levels(session: Session, learning_word_ids: list[int]):
     """Get the proficiency levels of a list of learning word IDs."""
     proficiency_levels = repository.get_proficiency_levels(session, learning_word_ids)
