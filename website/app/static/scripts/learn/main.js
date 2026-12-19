@@ -1,5 +1,5 @@
-import { addFlashcard, addWords, deleteFlashcard, getTranscript, getVideoLastIndex, getWordIds, getWordTimesClicked, incrementWordTimesClicked, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels, wordInHsk } from "../api/routes.js";
-import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewFlashcardsButton, ratingSelectionArea, practiceAreaContainer, showPracticeAndTranslationsArea, videoTitle, locationMarker } from "../document-areas.js";
+import { addFlashcard, addWords, deleteFlashcard, getTranscript, getUserVideoData, getVideoLastIndex, getWordIds, getWordTimesClicked, incrementWordTimesClicked, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels, wordInHsk } from "../api/routes.js";
+import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewFlashcardsButton, ratingSelectionArea, practiceAreaContainer, showPracticeAndTranslationsArea, videoTitle, locationMarker, continueWatchingList, continueWatchingContainer, hideContinueWatchingArea } from "../document-areas.js";
 import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards, toggleWordSavedAndUI } from "./practice-words.js";
 import { addDoneButton, printText, printTranscript } from "./render-text/practice-area.js";
 import { printTextDefinitions, printWordDefinitions } from "./render-text/translations.js";
@@ -22,7 +22,7 @@ async function handleWordClick(event) {
     if (text != '') {
         console.log('highlighted');
         if (state.transcriptShowing) {
-            state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
+            // state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
             pauseIfPlayOtherwise(true);
         }
 
@@ -48,7 +48,7 @@ async function handleWordClick(event) {
         const currentIndex = parseInt(event.target.dataset.index, 10);
         
         if (state.transcriptShowing) {
-            // state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
+            state.videoPlayer.seekTo(Number(event.target.parentNode.dataset.timestamp), true);
             pauseIfPlayOtherwise(state.clickedWord != wordText || state.clickedWord == wordText && state.videoPlayer.getPlayerState() === YT.PlayerState.PLAYING);
         }
         
@@ -184,6 +184,7 @@ export async function loadVideoAndTranscript() {
     practiceArea.textContent = '';
     showVideo();
     showPracticeAndTranslationsArea();
+    hideContinueWatchingArea();
     
     // Embed video
     const link = document.getElementById('link-entry').value;
@@ -232,6 +233,14 @@ async function printUserText() {
 document.getElementById('username').textContent = localStorage.getItem('username');
 showNumDueCards();
 
+for (const video of await getUserVideoData()) {
+    const thumbnail = document.createElement('img');
+    thumbnail.src = `https://img.youtube.com/vi/${video.video_id}/mqdefault.jpg`;
+    thumbnail.alt = 'Video Thumbnail';
+    thumbnail.dataset.id = video.video_id;
+    continueWatchingList.appendChild(thumbnail);
+}
+
 // YouTube Iframe stuff
 var tag = document.createElement('script');
 tag.src = 'https://youtube.com/iframe_api';
@@ -243,6 +252,11 @@ textEntry.addEventListener('keypress', event => event.key === 'Enter' && printUs
 
 videoButton.addEventListener('click', loadVideoAndTranscript);
 linkEntry.addEventListener('keypress', event => event.key === 'Enter' && loadVideoAndTranscript(event));
+
+continueWatchingList.addEventListener('click', event => {
+    linkEntry.value = `https://youtube.com/watch?v=${event.target.dataset.id}` || null;
+    videoButton.click();
+});
 
 reviewFlashcardsButton.addEventListener('click', showNextCard);
 

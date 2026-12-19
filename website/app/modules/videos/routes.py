@@ -3,6 +3,7 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 
 from app.models import db
 import app.modules.videos.service as service
+import app.modules.videos.repository as repository
 
 
 videos_bp = Blueprint('videos', __name__, url_prefix='/api/v1/videos')
@@ -47,6 +48,15 @@ def check_video_exists():
 
 
 # USER VIDEO PROGRESS
+
+
+@videos_bp.get('')
+@jwt_required()
+def get_user_video_data():
+    """Get all video IDs for the current user."""
+    user_id = int(get_jwt_identity())
+    video_data = service.get_user_video_data(db.session, user_id)
+    return jsonify(video_data), 200
 
 
 @videos_bp.get('/check/user')

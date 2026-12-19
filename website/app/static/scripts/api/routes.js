@@ -296,6 +296,16 @@ export async function getVideoLastIndex(videoId) {
 }
 
 /**
+ * Gets all video data for the current user
+ * 
+ * @returns {Promise<Array<string>>} The IDs of the videos for the current user
+ */
+export async function getUserVideoData() {
+    return await request('/videos', 'GET');
+}
+
+/**
+ * Adds a transcript to the database
  * 
  * @param {string} videoId The ID of the video
  * @param {object<string, string | number>} transcript The transcript of the video

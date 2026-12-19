@@ -4,6 +4,7 @@
 <title>Mandarin</title>
 <link rel="stylesheet" href="{{url_for('static', filename='styles/learn/global.css')}}">
 <link rel="stylesheet" href="{{url_for('static', filename='styles/learn/upper-elements.css')}}">
+<link rel="stylesheet" href="{{url_for('static', filename='styles/learn/continue-watching.css')}}">
 <link rel="stylesheet" href="{{url_for('static', filename='styles/learn/practice-area.css')}}">
 <link rel="stylesheet" href="{{url_for('static', filename='styles/learn/word-menu.css')}}">
 <link rel="stylesheet" href="{{url_for('static', filename='styles/learn/rating-selection.css')}}">
@@ -39,6 +40,14 @@
         <button id="translate-transcript-button" type="button" hidden>Translate Transcript</button>
         <button id="generate-story-button" type="button" hidden>Generate Story</button>
         <button id="review-flashcards-button" type="button">Review flashcards <span id="num-due-cards" class="notification"></span></button>
+    </div>
+</div>
+
+<div id="continue-watching-container">
+    <h2>Continue watching</h2>
+
+    <div id="continue-watching-list">
+        
     </div>
 </div>
 

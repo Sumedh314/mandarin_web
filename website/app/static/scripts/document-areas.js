@@ -4,6 +4,10 @@ export function showPracticeAndTranslationsArea() {
     // translationArea.style.display = 'flex';
 }
 
+export function hideContinueWatchingArea() {
+    continueWatchingContainer.style.display = 'none';
+}
+
 export const state = {
     timestampElements: [],
     /** @type {YT.Player} */
@@ -37,6 +41,10 @@ export const reviewFlashcardsButton = document.getElementById('review-flashcards
 export const translateTranscriptButton = document.getElementById('translate-transcript-button');
 
 export const numDueWordsCounter = document.getElementById('num-due-cards');
+
+// CONTINUE WATCHING SECTION
+export const continueWatchingContainer = document.getElementById('continue-watching-container');
+export const continueWatchingList = document.getElementById('continue-watching-list');
 
 // TRANSLATION INFORMAMTION (MIDDLE SECTION)
 export const translationAreaContainer = document.getElementById('translation-area-container');

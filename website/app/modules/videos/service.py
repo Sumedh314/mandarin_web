@@ -32,6 +32,17 @@ def add_user_video(session: Session, user_id: int, video_id: str, **kwargs):
     return user_video
 
 
+def get_user_video_data(session: Session, user_id: int):
+    """Get all video IDs for a user."""
+    user_videos = videos_repository.get_user_videos(session, user_id)
+    video_ids = [video.video_id for video in user_videos]
+    video_titles = videos_repository.get_user_video_titles(session, user_id, video_ids)
+    return [
+        {'video_id': video_id, 'title': title}
+        for video_id, title in zip(video_ids, video_titles)
+    ]
+
+
 def get_video_title(session: Session, id: str):
     """Get the title of a YouTube video."""
     video = videos_repository.get_video_by_id(session, id)

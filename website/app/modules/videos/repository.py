@@ -24,6 +24,23 @@ def get_video_by_id(session: Session, id: str):
     return session.get(Video, id)
 
 
+def get_user_videos(session: Session, user_id: int):
+    """Get all videos for a user."""
+    statement = select(UserVideo).where(UserVideo.user_id == user_id)
+    return session.scalars(statement).all()
+
+
+def get_user_video_titles(session: Session, user_id: int, video_ids: list[str]):
+    """Get all video titles for a user."""
+    statement = (
+        select(Video.title)
+        .join(UserVideo, UserVideo.video_id == Video.id)
+        .where(UserVideo.user_id == user_id)
+        .where(Video.id.in_(video_ids))
+    )
+    return session.scalars(statement).all()
+
+
 def get_user_video_by_ids(session: Session, user_id: int, video_id: str):
     """Get a video specific to the user by the user and video IDs."""
     statement = select(UserVideo).where(

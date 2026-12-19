@@ -1,5 +1,5 @@
 import { addFlashcard, deleteFlashcard, deleteSentence, getDueFlashcards, getNextDueFlashcard, getReviewIntervals, getSentence, getWordData, reviewFlashcard, toggleWordSaved, updateFlashcard } from "../api/routes.js";
-import { numDueWordsCounter, ratingAgainTime, ratingEasyTime, ratingGoodTime, ratingHardTime, ratingSelectionArea, state, practiceAreaContainer, showPracticeAndTranslationsArea } from "../document-areas.js";
+import { numDueWordsCounter, ratingAgainTime, ratingEasyTime, ratingGoodTime, ratingHardTime, ratingSelectionArea, state, practiceAreaContainer, showPracticeAndTranslationsArea, hideContinueWatchingArea } from "../document-areas.js";
 import { addDoneButton, clearPracticeAreaContainer, printText } from "./render-text/practice-area.js";
 import { formatSeconds } from "../utils.js";
 import { updateLocationMarker, updateWordUnderlines } from "./render-text/update-progress.js";
@@ -9,6 +9,7 @@ import { updateLocationMarker, updateWordUnderlines } from "./render-text/update
  */
 export async function showNextCard() {
     showPracticeAndTranslationsArea();
+    hideContinueWatchingArea();
     practiceAreaContainer.style.textAlign = 'center';
     state.lastIndex = -1;
 
