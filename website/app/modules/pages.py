@@ -6,20 +6,20 @@ pages_bp = Blueprint('pages', __name__)
 
 
 @pages_bp.get('/')
-def redirect_to_learn():
-    """Redirect user to learn page if no path"""
-    return redirect(url_for('pages.learn'))
+def redirect_to_practice():
+    """Redirect user to practice page if no path"""
+    return redirect(url_for('pages.practice'))
 
 
-@pages_bp.get('/learn')
+@pages_bp.get('/practice')
 @jwt_required()
-def learn():
+def practice():
     """Home page for site"""
-    return render_template('learn.html')
+    return render_template('practice.html')
 
 
-@pages_bp.get('/words')
+@pages_bp.get('/analytics')
 @jwt_required()
-def words():
-    """Page to show user's data related to words"""
-    return render_template('words.html')
+def analytics():
+    """Page to show user's analytics"""
+    return render_template('analytics.html')

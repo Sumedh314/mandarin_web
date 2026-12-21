@@ -1,16 +1,20 @@
 {% extends 'base.html' %}
 
 {% block head %}
-<title>Words</title>
-<link rel="stylesheet" href="{{url_for('static', filename='styles/words/words.css')}}">
+<title>Analytics</title>
+<link rel="stylesheet" href="{{url_for('static', filename='styles/analytics/analytics.css')}}">
 {% endblock %}
 
 {% block body %}
-<h1 style="text-align: center; margin: 0px;">Words data</h1>
-
-<nav>
-    <a href="/learn">Learn</a>
+<nav id="navigation-bar">
+    <ul>
+        <li><a href="/practice">Practice</a></li>
+        <li><a href="/analytics">Analytics</a></li>
+        <li><a href="/logout">Log out</a></li>
+    </ul>
+    <span id="username"></span>
 </nav>
+
 <br>
 
 <div id="hsk-progress">
