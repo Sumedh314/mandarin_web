@@ -296,12 +296,38 @@ export async function getVideoLastIndex(videoId) {
 }
 
 /**
+ * Updates the last reviewed timestamp of a video in the database
+ * 
+ * @param {string} videoId The ID of the video
+ * @returns {Promise<string>} The success or error message
+ */
+export async function updateVideoLastReviewed(videoId) {
+    return await request(`/videos/${videoId}/last-reviewed`, 'PATCH');
+}
+
+/**
+ * Updates the completion status of a video in the database
+ * 
+ * @param {string} videoId The ID of the video
+ * @param {boolean} completed The completion status to set for the video
+ * @returns {Promise<string>} The success or error message
+ */
+export async function updateVideoCompleted(videoId, completed) {
+    return await request(`/videos/${videoId}/completed`, 'PATCH', { completed: completed });
+}
+
+/**
  * Gets all video data for the current user
  * 
+ * @param {bool | null} [completed=null] Whether or not to only search for only complpete or incomplete videos
  * @returns {Promise<Array<string>>} The IDs of the videos for the current user
  */
-export async function getUserVideoData() {
-    return await request('/videos', 'GET');
+export async function getUserVideoData(completed = null) {
+    const params = new URLSearchParams();
+    if (completed !== null) {
+        params.append('completed', completed.toString());
+    }
+    return await request(`/videos?${params.toString()}`, 'GET');
 }
 
 /**

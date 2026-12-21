@@ -24,9 +24,14 @@ def get_video_by_id(session: Session, id: str):
     return session.get(Video, id)
 
 
-def get_user_videos(session: Session, user_id: int):
+def get_user_videos(session: Session, user_id: int, completed: bool | None = None):
     """Get all videos for a user."""
     statement = select(UserVideo).where(UserVideo.user_id == user_id)
+
+    if completed is not None:
+        statement = statement.where(UserVideo.completed.is_(completed))
+
+    statement = statement.order_by(UserVideo.last_reviewed.desc())
     return session.scalars(statement).all()
 
 
@@ -43,9 +48,13 @@ def get_user_video_titles(session: Session, user_id: int, video_ids: list[str]):
 
 def get_user_video_by_ids(session: Session, user_id: int, video_id: str):
     """Get a video specific to the user by the user and video IDs."""
-    statement = select(UserVideo).where(
-        UserVideo.user_id == user_id,
-        UserVideo.video_id == video_id
+    statement = (
+        select(UserVideo)
+        .where(
+            UserVideo.user_id == user_id,
+            UserVideo.video_id == video_id
+        )
+        .order_by(UserVideo.last_reviewed.desc())
     )
     return session.scalar(statement)
 

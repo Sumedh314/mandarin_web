@@ -54,8 +54,11 @@ def check_video_exists():
 @jwt_required()
 def get_user_video_data():
     """Get all video IDs for the current user."""
+    completed = request.args.get('completed')
+    if completed is not None:
+        completed = completed.lower() == 'true'
     user_id = int(get_jwt_identity())
-    video_data = service.get_user_video_data(db.session, user_id)
+    video_data = service.get_user_video_data(db.session, user_id, completed)
     return jsonify(video_data), 200
 
 
@@ -85,6 +88,25 @@ def update_video_last_index(video_id: str):
     user_id = int(get_jwt_identity())
     last_index = request.get_json()['last_index']
     service.update_video_last_index(db.session, user_id, video_id, last_index)
+    return jsonify('success'), 200
+
+
+@videos_bp.patch('/<video_id>/last-reviewed')
+@jwt_required()
+def update_video_last_reviewed(video_id: str):
+    """Update last reviewed for a video to the current time."""
+    user_id = int(get_jwt_identity())
+    service.update_video_last_reviewed(db.session, user_id, video_id)
+    return jsonify('success'), 200
+
+
+@videos_bp.patch('/<video_id>/completed')
+@jwt_required()
+def update_video_completed(video_id: str):
+    """Update the completion status for a video."""
+    user_id = int(get_jwt_identity())
+    completed = request.get_json()['completed']
+    service.update_video_completed(db.session, user_id, video_id, completed)
     return jsonify('success'), 200
 
 

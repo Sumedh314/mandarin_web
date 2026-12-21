@@ -157,7 +157,9 @@ class Video(db.Model):
     id: Mapped[str] = mapped_column(String(11), primary_key=True)
     title: Mapped[str | None]
 
-    transcript_lines: Mapped[list[TranscriptLine]] = relationship(back_populates="video")
+    transcript_lines: Mapped[list[TranscriptLine]] = relationship(
+        back_populates="video"
+    )
 
     def __repr__(self):
         return f'Video ID: {self.id}, title: {self.title}'
@@ -176,12 +178,19 @@ class UserVideo(db.Model):
         primary_key=True
     )
     last_index: Mapped[int] = mapped_column(default=-1)
+    last_reviewed: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed: Mapped[bool] = mapped_column(default=False, server_default='false')
 
     user: Mapped[User] = relationship()
     video: Mapped[Video] = relationship()
 
     def __repr__(self):
-        return f'Video ID: {self.video_id}, last_index: {self.last_index}'
+        return (
+            f'Video ID: {self.video_id}, '
+            f'last_index: {self.last_index}, '
+            f'last_reviewed: {self.last_reviewed}, '
+            f'completed: {self.completed}'
+        )
 
 
 class TranscriptLine(db.Model):

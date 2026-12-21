@@ -1,4 +1,4 @@
-import { addFlashcard, addWords, deleteFlashcard, getTranscript, getUserVideoData, getVideoLastIndex, getWordIds, getWordTimesClicked, incrementWordTimesClicked, toggleWordSaved, updateVideoLastIndex, updateWordProficiencyLevels, wordInHsk } from "../api/routes.js";
+import { addFlashcard, addWords, deleteFlashcard, getTranscript, getUserVideoData, getVideoLastIndex, getWordIds, getWordTimesClicked, incrementWordTimesClicked, toggleWordSaved, updateVideoCompleted, updateVideoLastIndex, updateVideoLastReviewed, updateWordProficiencyLevels, wordInHsk } from "../api/routes.js";
 import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewFlashcardsButton, ratingSelectionArea, practiceAreaContainer, showPracticeAndTranslationsArea, videoTitle, locationMarker, continueWatchingList, continueWatchingContainer, hideContinueWatchingArea } from "../document-areas.js";
 import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards, toggleWordSavedAndUI } from "./practice-words.js";
 import { addDoneButton, printText, printTranscript } from "./render-text/practice-area.js";
@@ -69,6 +69,7 @@ async function handleWordClick(event) {
 
         if (doneButtonClicked) {
             state.lastIndex--;
+            await updateVideoCompleted(state.videoId, true);
         }
         updateLocationMarker();
 
@@ -196,6 +197,7 @@ export async function loadVideoAndTranscript() {
     state.lastIndex = await getVideoLastIndex(videoId);
     if (transcript.length != 0) {
         await printTranscript(transcript);
+        await updateVideoLastReviewed(state.videoId);
         state.transcriptShowing = true;
         updateLocationMarker();
 
@@ -233,7 +235,7 @@ async function printUserText() {
 document.getElementById('username').textContent = localStorage.getItem('username');
 showNumDueCards();
 
-for (const video of await getUserVideoData()) {
+for (const video of await getUserVideoData(false)) {
     const thumbnail = document.createElement('img');
     thumbnail.src = `https://img.youtube.com/vi/${video.video_id}/mqdefault.jpg`;
     thumbnail.alt = 'Video Thumbnail';

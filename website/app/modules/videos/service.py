@@ -1,4 +1,5 @@
 import os
+from datetime import datetime, timezone
 
 import requests
 from sqlalchemy.orm import Session
@@ -26,15 +27,19 @@ def add_user_video(session: Session, user_id: int, video_id: str, **kwargs):
     if not video_exists:
         video = Video(id=video_id, **kwargs)
         videos_repository.add_video(session, video)
-    user_video = UserVideo(user_id=user_id, video_id=video_id)
+    user_video = UserVideo(
+        user_id=user_id,
+        video_id=video_id,
+        last_reviewed=datetime.now(timezone.utc)
+    )
     videos_repository.add_user_video(session, user_video)
     session.commit()
     return user_video
 
 
-def get_user_video_data(session: Session, user_id: int):
-    """Get all video IDs for a user."""
-    user_videos = videos_repository.get_user_videos(session, user_id)
+def get_user_video_data(session: Session, user_id: int, completed: bool | None = None):
+    """Get all video IDs and titles for a user."""
+    user_videos = videos_repository.get_user_videos(session, user_id, completed)
     video_ids = [video.video_id for video in user_videos]
     video_titles = videos_repository.get_user_video_titles(session, user_id, video_ids)
     return [
@@ -87,6 +92,27 @@ def update_video_last_index(
     """Update the last index for a video."""
     video = videos_repository.get_user_video_by_ids(session, user_id, video_id)
     video.last_index = last_index
+    session.commit()
+    return video
+
+
+def update_video_last_reviewed(session: Session, user_id: int, video_id: str):
+    """Update last reviewed for a video to the current time."""
+    video = videos_repository.get_user_video_by_ids(session, user_id, video_id)
+    video.last_reviewed = datetime.now(timezone.utc)
+    session.commit()
+    return video
+
+
+def update_video_completed(
+    session: Session,
+    user_id: int,
+    video_id: str,
+    completed: bool
+):
+    """Update the completion status for a video."""
+    video = videos_repository.get_user_video_by_ids(session, user_id, video_id)
+    video.completed = completed
     session.commit()
     return video
 
