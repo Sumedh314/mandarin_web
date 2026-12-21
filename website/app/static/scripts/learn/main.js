@@ -237,10 +237,22 @@ showNumDueCards();
 
 for (const video of await getUserVideoData(false)) {
     const thumbnail = document.createElement('img');
+    thumbnail.classList.add('video-thumbnail');
     thumbnail.src = `https://img.youtube.com/vi/${video.video_id}/mqdefault.jpg`;
     thumbnail.alt = 'Video Thumbnail';
     thumbnail.dataset.id = video.video_id;
-    continueWatchingList.appendChild(thumbnail);
+
+    const title = document.createElement('p');
+    title.classList.add('video-title');
+    title.textContent = video.title;
+    thumbnail.dataset.title = video.title;
+
+    const videoLink = document.createElement('div');
+    videoLink.classList.add('video-link');
+    videoLink.dataset.id = video.video_id;
+    videoLink.appendChild(thumbnail);
+    videoLink.appendChild(title);
+    continueWatchingList.appendChild(videoLink);
 }
 
 // YouTube Iframe stuff

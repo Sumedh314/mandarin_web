@@ -136,7 +136,6 @@ def get_transcript(video_id: str):
 def get_new_transcript():
     """Get the transcript of a new YouTube video."""
     video_id = request.args.get('video_id')
-    print(video_id)
     transcript = service.get_transcript_from_youtube(video_id)
     return jsonify(transcript), 200
 
