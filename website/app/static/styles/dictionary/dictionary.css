@@ -1,5 +1,34 @@
+:root {
+    --column-width: 40px;
+}
+
 #dictionary-search {
     margin-top: 50px;
+}
+
+#dictionary-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+th:nth-child(1) {
+    width: var(--column-width);
+}
+
+th:nth-child(2) {
+    width: var(--column-width);
+}
+
+th:nth-child(4) {
+    width: var(--column-width);
+}
+
+th:nth-child(5) {
+    width: var(--column-width);
+}
+
+th:nth-child(6) {
+    width: var(--column-width);
 }
 
 [data-proficiency='0'] {
