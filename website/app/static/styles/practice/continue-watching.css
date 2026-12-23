@@ -4,6 +4,10 @@
     overflow-y: hidden;
 }
 
+#continue-watching-header {
+    text-align: center;
+}
+
 .video-thumbnail {
     border-radius: 5px;
 }
