@@ -1,6 +1,5 @@
 body {
     background-color: white;
-    margin: 0px;
 }
 
 table {
@@ -43,25 +42,39 @@ input {
 }
 
 nav {
+    position: absolute;
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 20px;
-    margin-bottom: 8px;
-    background-color: #0c8a4b;
+    border-bottom: 1px solid black;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
 }
 
 nav ul {
     display: flex;
+    background-color: #ececec;
     justify-content: center;
+    align-items: center;
     gap: 20px;
     list-style-type: none;
+    height: 25px;
+    border-radius: 10px;
     margin: 5px;
-    padding: 0px;
+    padding: 3px;
 
     li {
-        padding: 5px;
-        border-radius: 5px;
-        background-color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0px;
+        border-radius: 7px;
+        text-align: center;
+        height: 100%;
+        width: 100px;
 
         a {
             text-decoration: none;
@@ -69,7 +82,7 @@ nav ul {
         }
 
         &:hover {
-            background-color: lightgray;
+            background-color: white;
             cursor: pointer;
         }
     }
