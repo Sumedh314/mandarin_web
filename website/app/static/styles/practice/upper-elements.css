@@ -1,6 +1,11 @@
+:root {
+    --upper-element-width: 500px;
+    --upper-element-height: 200px;
+}
+
 #upper-elements {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     margin: auto;
     margin-top: 50px;
     width: 80%;
@@ -9,22 +14,34 @@
 
 .input-container {
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: var(--upper-element-width);
+    height: var(--upper-element-height);
+    background-color: #ececec;
     gap: 10px;
+    padding: 10px;
+    border-radius: 20px;
 
     p {
+        font-size: larger;
+        text-align: center;
         margin: 0px;
     }
 
     .input-form {
         display: flex;
-        border: 1px solid black;
-        border-radius: 999px;
+        flex-direction: column;
+        border: none;
+        border-radius: 10px;
+        background-color: white;
         flex-grow: 1;
     }
     
-    input {
+    textarea {
+        resize: none;
         border: none;
-        border-radius: 999px;
+        border-radius: 10px;
         margin-left: 5px;
         flex-grow: 1;
         margin: 0px;
@@ -36,6 +53,7 @@
 
     button {
         border: none;
+        border-radius: 10px;
     }
 }
 
@@ -43,17 +61,39 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: auto;
+    margin: 0;
+    height: calc(var(--upper-element-height) + 20);
+    width: var(--upper-element-width);
+    background-color: #ececec;
+    padding: 0px;
     gap: 5px;
+    border-radius: 20px;
     flex-grow: 0;
 
-    * {
-        margin: auto;
+    .input-button {
+        flex-grow: 1;
+        margin: 0px;
+        border: none;
+        border-radius: 20px;
+        background-color: #ececec;
+        font-size: larger;
+
+        #review-flashcards-text {
+            margin-bottom: 50px;
+        }
+
+        .button-text {
+            display: block;
+        }
+
+        &:hover {
+            background-color: rgb(240, 240, 240);
+        }
     }
 }
 
 #video-and-translations {
-    display: flex;
+    display: none;
     margin-top: 15px;
     margin-bottom: 8px;
     gap: 8px;

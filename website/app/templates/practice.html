@@ -23,17 +23,17 @@
 
 <div id="upper-elements">
     <div id="text-input-container" class="input-container">
-        <p>Text: </p>
+        <p>Text</p>
         <div id="text" class="input-form">
-            <input id="text-entry" type="text" autofocus>
+            <textarea id="text-entry" type="text" rows="8" autofocus></textarea>
             <button id="text-button" type="button">→</button>
         </div>
     </div>
     
     <div id="link-input-container" class="input-container">
-        <p>YouTube link:</p>
+        <p>YouTube link</p>
         <div id="link" class="input-form">
-            <input id="link-entry" type="text">
+            <textarea id="link-entry" type="text" rows="8"></textarea>
             <button id="video-button" type="button">→</button>
         </div>
     </div>
@@ -41,15 +41,12 @@
     <div id="input-buttons">
         <button id="translate-transcript-button" type="button" hidden>Translate Transcript</button>
         <button id="generate-story-button" type="button" hidden>Generate Story</button>
-        <button id="review-flashcards-button" type="button">Review flashcards <span id="num-due-cards" class="notification"></span></button>
-    </div>
-</div>
-
-<div id="continue-watching-container">
-    <h2>Continue watching</h2>
-
-    <div id="continue-watching-list">
-        
+        <button id="review-flashcards-button" type="button" class="input-button">
+            <span class="button-text" id="review-flashcards-text">Review flashcards</span>
+            <span>You have </span>
+            <span id="num-due-cards" class="notification"></span>
+            <span>flashcards left to review</span>
+        </button>
     </div>
 </div>
 
@@ -99,6 +96,14 @@
         <p id="word-tooltip-translation"></p>
         <button id="save-word-button" type="button">Save</button>
         <button id="set-index-button" type="button">Set location</button>
+    </div>
+</div>
+
+<div id="continue-watching-container">
+    <h2>Continue watching</h2>
+
+    <div id="continue-watching-list">
+        
     </div>
 </div>
 

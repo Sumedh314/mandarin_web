@@ -1,7 +1,7 @@
 export function showPracticeAndTranslationsArea() {
     practiceAreaContainer.style.display = 'block';
     translationAreaContainer.style.display = 'flex';
-    // translationArea.style.display = 'flex';
+    videoAndTranslations.style.display = 'flex';
 }
 
 export function hideContinueWatchingArea() {
@@ -47,6 +47,7 @@ export const continueWatchingContainer = document.getElementById('continue-watch
 export const continueWatchingList = document.getElementById('continue-watching-list');
 
 // TRANSLATION INFORMAMTION (MIDDLE SECTION)
+export const videoAndTranslations = document.getElementById('video-and-translations');
 export const translationAreaContainer = document.getElementById('translation-area-container');
 export const translationArea = document.getElementById('translation-area');
 export const wordMenu = document.getElementById('word-menu');

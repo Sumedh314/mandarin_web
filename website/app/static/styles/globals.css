@@ -21,7 +21,7 @@ button {
     background-color: white;
     height: 20px;
     border: 1px solid black;
-    border-radius: 999px;
+    /* border-radius: 999px; */
 
     &:hover {
         cursor: pointer;
@@ -96,7 +96,7 @@ nav ul {
     padding: 10px;
 }
 
-.notification {
+/* .notification {
     display: inline-block;
     text-align: center;
     border-radius: 50%;
@@ -104,4 +104,4 @@ nav ul {
     height: 100%;
     width: auto;
     aspect-ratio: 1 / 1;
-}
+} */
