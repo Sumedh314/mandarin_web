@@ -90,7 +90,7 @@ nav ul {
 
 #account {
     font-weight: bold;
-    position: fixed;
+    position: absolute;
     top: 0;
     right: 0;
     padding: 10px;
