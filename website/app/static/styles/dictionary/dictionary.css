@@ -1,3 +1,7 @@
+#dictionary-search {
+    margin-top: 50px;
+}
+
 [data-proficiency='0'] {
     background-color: lightblue;
 }
