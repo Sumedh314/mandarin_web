@@ -69,7 +69,9 @@ async function handleWordClick(event) {
 
         if (doneButtonClicked) {
             state.lastIndex--;
-            await updateVideoCompleted(state.videoId, true);
+            if (state.transcriptShowing) {
+                await updateVideoCompleted(state.videoId, true);
+            }
         }
         updateLocationMarker();
 
