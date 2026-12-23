@@ -51,7 +51,7 @@ def get_learning_word_ids(session: Session, user_id: int, word_texts: list[str])
             Word.text.in_(word_texts)
         )
     )
-    return session.execute(statement).mappings().all()
+    return session.execute(statement).all()
 
 
 def get_existing_words_in_list(session: Session, words: list[str]):
