@@ -23,3 +23,10 @@ def practice():
 def analytics():
     """Page to show user's analytics"""
     return render_template('analytics.html')
+
+
+@pages_bp.get('/dictionary')
+@jwt_required()
+def dictionary():
+    """Page to show the dictionary"""
+    return render_template('dictionary.html')

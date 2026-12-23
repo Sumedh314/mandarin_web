@@ -58,7 +58,7 @@ def get_user_video_data():
     if completed is not None:
         completed = completed.lower() == 'true'
     user_id = int(get_jwt_identity())
-    video_data = service.get_user_video_data(db.session, user_id, completed)
+    video_data = service.get_user_video_ids_and_titles(db.session, user_id, completed)
     return jsonify(video_data), 200
 
 

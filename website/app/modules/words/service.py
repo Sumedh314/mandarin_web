@@ -1,4 +1,5 @@
 import os
+import unicodedata
 
 import requests
 from sqlalchemy.orm import Session
@@ -301,6 +302,44 @@ def calculate_all_hsk_percentages(session: Session, user_id: int):
             )
 
     return hsk_percentages
+
+
+# TODO: Maybe make this function more readable
+def get_words_and_data_by_hsk_level(
+    session: Session,
+    user_id: int,
+    hsk_standard: str,
+    hsk_level: int
+):
+    """Get a list of words and user data by their HSK level."""
+    results = repository.get_words_and_data_by_hsk_level(
+        session,
+        user_id,
+        hsk_standard,
+        hsk_level
+    )
+
+    data: dict[str, dict[str, list]] = {}
+    for row in results:
+        word = row['text']
+        word_data = data.setdefault(word, {})
+        for column, value in row.items():
+            if column != 'text':
+                word_data.setdefault(column, []).append(value)
+
+    words = [
+        {'text': word, **word_data}
+        for word, word_data in data.items()
+    ]
+
+    return sorted(
+        words,
+        key=lambda word: ''.join(
+            character
+            for character in unicodedata.normalize('NFD', word['pinyin'][0]).lower()
+            if not unicodedata.combining(character)
+        )
+    )
 
 
 # LANGUAGE PROCESSING

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Dictionary</title>
+<link rel="stylesheet" href="{{url_for('static', filename='styles/dictionary/dictionary.css')}}">
+{% endblock %}
+
+{% block body %}
+<nav id="navigation-bar">
+    <ul>
+        <li><a href="/practice">Practice</a></li>
+        <li><a href="/analytics">Analytics</a></li>
+        <li><a href="/dictionary">Dictionary</a></li>
+        <li><a href="/logout">Log out</a></li>
+    </ul>
+    <span id="account"></span>
+</nav>
+
+<div id="dictionary-search">
+    <input type="text" id="dictionary-input" placeholder="Search for a word...">
+    <button id="dictionary-search-button">Search</button>
+</div>
+
+<div id="dictionary-hsk-filters">
+    <label for="hsk-standard">HSK standard</label>
+    <select id="hsk-standard" name="hsk-standard">
+        <option value="old">HSK 2.0</option>
+        <option value="new">HSK 3.0</option>
+    </select>
+
+    <label for="hsk-level">Level</label>
+    <select id="hsk-level" name="hsk-level">
+        <option value="1">Level 1</option>
+        <option value="2">Level 2</option>
+        <option value="3">Level 3</option>
+        <option value="4">Level 4</option>
+        <option value="5">Level 5</option>
+        <option value="6">Level 6</option>
+        <option value="7">Level 7</option>
+        <option value="8">Level 8</option>
+        <option value="9">Level 9</option>
+    </select>
+</div>
+
+<table id="dictionary-table">
+    <tr>
+        <th>Word</th>
+        <th>Pinyin</th>
+        <th>Definition</th>
+        <th>Times Clicked</th>
+        <th>Saved</th>
+        <th>Proficiency</th>
+    </tr>
+</table>
+
+<script src="{{url_for('static', filename='scripts/dictionary/dictionary.js')}}" type="module"></script>
+{% endblock %}

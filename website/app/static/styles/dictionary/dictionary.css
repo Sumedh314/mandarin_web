@@ -1,0 +1,15 @@
+[data-proficiency='0'] {
+    background-color: lightblue;
+}
+
+[data-proficiency='1'] {
+    background-color: #ffdd00;
+}
+
+[data-proficiency='2'] {
+    background-color: #ffdd0080;
+}
+
+[data-proficiency='3'] {
+    background-color: white;
+}

@@ -37,14 +37,20 @@ def add_user_video(session: Session, user_id: int, video_id: str, **kwargs):
     return user_video
 
 
-def get_user_video_data(session: Session, user_id: int, completed: bool | None = None):
+def get_user_video_ids_and_titles(
+    session: Session,
+    user_id: int,
+    completed: bool | None = None
+):
     """Get all video IDs and titles for a user."""
-    user_videos = videos_repository.get_user_videos(session, user_id, completed)
-    video_ids = [video.video_id for video in user_videos]
-    video_titles = videos_repository.get_user_video_titles(session, user_id, video_ids)
+    videos: list[tuple[UserVideo, str]] = videos_repository.get_user_videos_and_titles(
+        session,
+        user_id,
+        completed
+    )
     return [
-        {'video_id': video_id, 'title': title}
-        for video_id, title in zip(video_ids, video_titles)
+        {'video_id': user_video.video_id, 'title': title}
+        for user_video, title in videos
     ]
 
 

@@ -150,6 +150,17 @@ export async function getHskLevels() {
 }
 
 /**
+ * Get the words for a specific HSK level for the user
+ * 
+ * @param {string} hskStandard The HSK standard to get words for
+ * @param {number} hskLevel The HSK level to get words for
+ * @returns {Promise<Array<object>>} The words for the given HSK level
+ */
+export async function getWordsForHskLevel(hskStandard, hskLevel) {
+    return await request(`/words/all?hsk-standard=${encodeURIComponent(hskStandard)}&hsk-level=${encodeURIComponent(hskLevel)}`, 'GET');
+}
+
+/**
  * Segments a piece of Mandarin text into individual words
  * 
  * @param {string | Array<string>} text The text to segment

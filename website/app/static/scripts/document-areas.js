@@ -79,3 +79,8 @@ export const ratingAgainTime = document.getElementById('rating-again-time');
 export const ratingHardTime = document.getElementById('rating-hard-time');
 export const ratingGoodTime = document.getElementById('rating-good-time');
 export const ratingEasyTime = document.getElementById('rating-easy-time');
+
+// DICTIONARY
+export const hskStandardSelect = document.getElementById('hsk-standard');
+export const hskLevelSelect = document.getElementById('hsk-level');
+export const dictionaryTable = document.getElementById('dictionary-table')

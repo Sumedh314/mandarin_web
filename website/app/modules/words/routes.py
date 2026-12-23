@@ -145,6 +145,23 @@ def get_hsk_levels():
     return jsonify(hsk_levels), 200
 
 
+@words_bp.get('/all')
+@jwt_required()
+def get_words_for_hsk_level():
+    """Get a list of words and user data by their HSK level."""
+    hsk_standard = request.args.get('hsk-standard')
+    hsk_level = int(request.args.get('hsk-level'))
+    user_id = int(get_jwt_identity())
+    words = service.get_words_and_data_by_hsk_level(
+        db.session,
+        user_id,
+        hsk_standard,
+        hsk_level
+    )
+    print(words)
+    return jsonify(words), 200
+
+
 # LANGAUGE PROCESSING
 
 

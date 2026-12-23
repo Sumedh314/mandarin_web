@@ -1,6 +1,6 @@
 import { addFlashcard, addWords, deleteFlashcard, getTranscript, getUserVideoData, getVideoLastIndex, getWordIds, getWordTimesClicked, incrementWordTimesClicked, toggleWordSaved, updateVideoCompleted, updateVideoLastIndex, updateVideoLastReviewed, updateWordProficiencyLevels, wordInHsk } from "../api/routes.js";
 import { videoButton, linkEntry, state, practiceArea, textButton, textEntry, reviewFlashcardsButton, ratingSelectionArea, practiceAreaContainer, showPracticeAndTranslationsArea, videoTitle, locationMarker, continueWatchingList, continueWatchingContainer, hideContinueWatchingArea } from "../document-areas.js";
-import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards, toggleWordSavedAndUI } from "./practice-words.js";
+import { checkIfWordSaved, selectRating, showNextCard, showNumDueCards, toggleWordSavedAndUI } from "./flashcards.js";
 import { addDoneButton, printText, printTranscript } from "./render-text/practice-area.js";
 import { printTextDefinitions, printWordDefinitions } from "./render-text/translations.js";
 import { updateLocationMarker, updateWordColors, updateWordUnderlines } from "./render-text/update-progress.js";
@@ -232,7 +232,7 @@ async function printUserText() {
     updateLocationMarker();
 }
 
-document.getElementById('username').textContent = localStorage.getItem('username');
+document.getElementById('account').textContent = localStorage.getItem('username');
 showNumDueCards();
 
 for (const video of await getUserVideoData(false)) {

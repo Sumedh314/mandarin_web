@@ -61,7 +61,7 @@ def register():
 def login():
     """Login page"""
     if get_jwt_identity() is not None:
-        return redirect(url_for('pages.learn'))
+        return redirect(url_for('pages.practice'))
     if request.method == 'POST':
         data: dict = request.get_json()
         username = data.get('username')
@@ -72,7 +72,7 @@ def login():
             return jsonify("Incorrect username or password"), 401
 
         access_token = create_access_token(identity=user)
-        response = jsonify({'url': url_for('pages.learn')})
+        response = jsonify({'url': url_for('pages.practice')})
         set_access_cookies(response, access_token)
 
         return response, 200

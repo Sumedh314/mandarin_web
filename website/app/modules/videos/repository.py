@@ -24,26 +24,25 @@ def get_video_by_id(session: Session, id: str):
     return session.get(Video, id)
 
 
-def get_user_videos(session: Session, user_id: int, completed: bool | None = None):
-    """Get all videos for a user."""
-    statement = select(UserVideo).where(UserVideo.user_id == user_id)
+def get_user_videos_and_titles(
+    session: Session,
+    user_id: int,
+    completed: bool | None = None
+):
+    """
+    Get all videos for a user with their titles.
+    """
+    statement = (
+        select(UserVideo, Video.title)
+        .join(UserVideo.video)
+        .where(UserVideo.user_id == user_id)
+    )
 
     if completed is not None:
         statement = statement.where(UserVideo.completed.is_(completed))
 
     statement = statement.order_by(UserVideo.last_reviewed.desc())
-    return session.scalars(statement).all()
-
-
-def get_user_video_titles(session: Session, user_id: int, video_ids: list[str]):
-    """Get all video titles for a user."""
-    statement = (
-        select(Video.title)
-        .join(UserVideo, UserVideo.video_id == Video.id)
-        .where(UserVideo.user_id == user_id)
-        .where(Video.id.in_(video_ids))
-    )
-    return session.scalars(statement).all()
+    return session.execute(statement).all()
 
 
 def get_user_video_by_ids(session: Session, user_id: int, video_id: str):
