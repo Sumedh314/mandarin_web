@@ -1,9 +1,9 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
-from app.models import db
-import app.modules.videos.service as service
-import app.modules.videos.repository as repository
+from backend.models import db
+import backend.modules.videos.service as service
+import backend.modules.videos.repository as repository
 
 
 videos_bp = Blueprint('videos', __name__, url_prefix='/api/v1/videos')

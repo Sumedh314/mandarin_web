@@ -3,9 +3,9 @@ import asyncio
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
-from app.models import db
-import app.modules.words.service as service
-import app.modules.words.repository as repository
+from backend.models import db
+import backend.modules.words.service as service
+import backend.modules.words.repository as repository
 
 
 words_bp = Blueprint('words', __name__, url_prefix='/api/v1/words')

@@ -4,11 +4,11 @@ from datetime import datetime, timezone
 from sqlalchemy.orm import Session
 from fsrs import Card
 
-from app.models import Flashcard, Sentence
-import app.modules.spaced_repetition.repository as repository
-import app.modules.words.service as words_service
-import app.modules.ai as ai
-from config import scheduler
+from backend.models import Flashcard, Sentence
+import backend.modules.spaced_repetition.repository as repository
+import backend.modules.words.service as words_service
+import backend.modules.ai as ai
+from backend.config import scheduler
 
 
 # FLASHCARDS

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from dotenv import load_dotenv
 from flask import Flask
 
@@ -5,9 +7,13 @@ from flask import Flask
 def create_app():
     load_dotenv()
     
-    app = Flask(__name__)
+    BASE_DIR = Path(__file__).resolve().parent
+    TEMPLATE_DIR = BASE_DIR.parent / 'frontend' / 'templates'
+    STATIC_DIR = BASE_DIR.parent / 'frontend' / 'static'
+    
+    app = Flask(__name__, template_folder=TEMPLATE_DIR, static_folder=STATIC_DIR)
 
-    from config import Config
+    from backend.config import Config
     app.config.from_object(Config)
     
     from .extensions import db, migrate, jwt

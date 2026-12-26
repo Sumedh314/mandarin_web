@@ -18,10 +18,10 @@ from flask_jwt_extended import (
     unset_access_cookies
 )
 
-from app.models import User
-import app.modules.auth.service as service
-import app.modules.auth.repository as repository
-from app.extensions import db, jwt
+from backend.models import User
+import backend.modules.auth.service as service
+import backend.modules.auth.repository as repository
+from backend.extensions import db, jwt
 
 
 current_user = cast(User, current_user)

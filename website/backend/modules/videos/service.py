@@ -4,10 +4,10 @@ from datetime import datetime, timezone
 import requests
 from sqlalchemy.orm import Session
 
-from app.models import Video, UserVideo, TranscriptLine
-import app.modules.videos.repository as videos_repository
-import app.modules.words.service as words_service
-from config import transcript_generator, MANDARIN_AND_ENGLISH_LANGUAGE_CODES
+from backend.models import Video, UserVideo, TranscriptLine
+import backend.modules.videos.repository as videos_repository
+import backend.modules.words.service as words_service
+from backend.config import transcript_generator, MANDARIN_AND_ENGLISH_LANGUAGE_CODES
 
 
 # VIDEOS

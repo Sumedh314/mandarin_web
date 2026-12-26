@@ -3,7 +3,7 @@ env/
 
 chrome_extension/node_modules
 
-website/app/user_progress
+website/backend/mandarin_words
 website/instance
 
 raspberry_pi.py

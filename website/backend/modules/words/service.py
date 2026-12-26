@@ -6,8 +6,8 @@ from sqlalchemy.orm import Session
 import jieba
 from pypinyin import lazy_pinyin, Style
 
-from app.models import Word, WordForm, LearningWord
-import app.modules.words.repository as repository
+from backend.models import Word, WordForm, LearningWord
+import backend.modules.words.repository as repository
 # from config import translator
 
 

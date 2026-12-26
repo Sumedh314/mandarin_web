@@ -3,9 +3,9 @@ from datetime import datetime, timezone
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
-from app.models import db
-import app.modules.spaced_repetition.service as service
-import app.modules.spaced_repetition.repository as repository
+from backend.models import db
+import backend.modules.spaced_repetition.service as service
+import backend.modules.spaced_repetition.repository as repository
 
 
 srs_bp = Blueprint('srs', __name__, url_prefix='/api/v1/srs')

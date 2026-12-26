@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy.orm import Session
 from sqlalchemy import select, update, or_
 
-from app.models import LearningWord, Flashcard, Sentence
+from backend.models import LearningWord, Flashcard, Sentence
 
 
 # FLASHCARDS

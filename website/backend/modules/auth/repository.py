@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
-from app.models import User
+from backend.models import User
 
 
 def add_user(session: Session, user: User):

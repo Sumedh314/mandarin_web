@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import and_, or_, select, func
 
-from app.models import Word, WordForm, LearningWord, Sentence
+from backend.models import Word, WordForm, LearningWord, Sentence
 
 
 def add_words(session: Session, words: list[Word]):

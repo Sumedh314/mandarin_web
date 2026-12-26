@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 
-from app.models import User
-import app.modules.auth.repository as repository
+from backend.models import User
+import backend.modules.auth.repository as repository
 
 
 def create_user(session: Session, **kwargs):

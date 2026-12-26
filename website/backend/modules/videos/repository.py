@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
-from app.models import Video, UserVideo, TranscriptLine
+from backend.models import Video, UserVideo, TranscriptLine
 
 
 # VIDEOS

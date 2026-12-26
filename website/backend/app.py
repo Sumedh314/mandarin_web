@@ -1,8 +1,8 @@
-from app import create_app
-from app.extensions import db
+from . import create_app
+from .extensions import db
 
-from app.models import Word, WordForm
-from config import WORDS_LIST_PATH
+from .models import Word, WordForm
+from .config import WORDS_LIST_PATH
 import json
 
 
