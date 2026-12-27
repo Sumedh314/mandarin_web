@@ -1,15 +1,15 @@
 import styles from './NavBar.module.css'
 
 interface NavBarProps {
-  pages: Array<string>
-  activeIndex: number
-  onPageChange: (newPageIndex: number) => void
+  pages: Array<string>;
+  activeIndex: number;
+  onPageChange: (newPageIndex: number) => void;
 }
 
 interface PageLinkProps {
-  active: boolean
-  text: string
-  onClick: () => void
+  active: boolean;
+  text: string;
+  onClick: () => void;
 }
 
 function NavBar({ pages, activeIndex, onPageChange }: NavBarProps) {
@@ -26,7 +26,7 @@ function NavBar({ pages, activeIndex, onPageChange }: NavBarProps) {
         )}
       </ul>
     </nav>
-  )
+  );
 }
 
 function PageLink({ active, text, onClick}: PageLinkProps) {
@@ -37,7 +37,7 @@ function PageLink({ active, text, onClick}: PageLinkProps) {
     >
       {text}
     </li>
-  )
+  );
 }
 
 export default NavBar;

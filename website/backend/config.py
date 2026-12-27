@@ -11,16 +11,16 @@ from sqlalchemy.pool import NullPool
 class Config:
     SECRET_KEY = os.getenv('SECRET_KEY')
     
-    # SQLALCHEMY_DATABASE_URI = (
-    #     f'postgresql+psycopg://'
-    #     f'{os.getenv('DB_USER')}:'
-    #     f'{os.getenv('DB_PASSWORD')}@'
-    #     f'{os.getenv('DB_HOST')}:'
-    #     f'{os.getenv('DB_PORT')}/'
-    #     f'{os.getenv('DB_NAME')}?'
-    #     f'sslmode=require'
-    # )
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///mandarin.db'
+    SQLALCHEMY_DATABASE_URI = (
+        f'postgresql+psycopg://'
+        f'{os.getenv('DB_USER')}:'
+        f'{os.getenv('DB_PASSWORD')}@'
+        f'{os.getenv('DB_HOST')}:'
+        f'{os.getenv('DB_PORT')}/'
+        f'{os.getenv('DB_NAME')}?'
+        f'sslmode=require'
+    )
+    # SQLALCHEMY_DATABASE_URI = 'sqlite:///mandarin.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ECHO = True
     SQLALCHEMY_ENGINE_OPTIONS = {'poolclass': NullPool}
@@ -38,7 +38,7 @@ transcript_generator = YouTubeTranscriptApi()
 MANDARIN_LANGAUGE_CODES = ['zh', 'zh-Hans', 'zh-CN', 'zh-Hant']
 MANDARIN_AND_ENGLISH_LANGUAGE_CODES = MANDARIN_LANGAUGE_CODES + ['en']
 
-BASE_PATH = Path(__file__).parent / 'app'
+BASE_PATH = Path(__file__).parent
 
 WORDS_LIST_PATH = BASE_PATH / 'mandarin_words' / 'words.json'
 HSK_WORDS_PATH = BASE_PATH / 'mandarin_words' / 'words_by_hsk.json'
