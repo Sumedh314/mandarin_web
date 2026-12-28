@@ -22,6 +22,7 @@ function InformationArea({
   hskOldLevel,
   hskNewLevel,
 }: InformationAreaProps) {
+  console.log(text, pinyin, translations, proficiency, timesClicked, hskOldLevel, hskNewLevel);
   return (
     <div>
       {videoTitle && <p>{videoTitle}</p>}
