@@ -29,7 +29,7 @@ interface WordData {
  * @returns The success or error message
  */
 export async function addWords(words: Array<string>): Promise<string> {
-  return await request("/words", "POST", words);
+  return await request(`/words`, "POST", words);
 }
 
 /**
@@ -75,7 +75,7 @@ export async function getWordProficiencyLevels(
 export async function getSavedWordIds(
   wordIds: Array<number>,
 ): Promise<Array<number>> {
-  return await request("/words/learning/saved", "POST", wordIds);
+  return await request(`/words/learning/saved`, "POST", wordIds);
 }
 
 /**
@@ -84,7 +84,7 @@ export async function getSavedWordIds(
 export async function getHskLevels(): Promise<
   Record<string, Record<number, Record<string, number>>>
 > {
-  return await request("/words/learning/hsk-levels", "GET");
+  return await request(`/words/learning/hsk-levels`, "GET");
 }
 
 /**
@@ -94,7 +94,34 @@ export async function getHskLevels(): Promise<
  * @returns The segmented text
  */
 export async function segmentText(
-  text: string | Array<string>,
-): Promise<Array<string> | Array<Array<string>>> {
-  return await request("/words/segment", "POST", { text: text });
+  text: string | string[],
+): Promise<string[] | string[][]> {
+  return await request(`/words/segment`, "POST", { text: text });
+}
+
+/**
+ * Gets the pinyin representation of a piece of Mandarin text
+ *
+ * @param text The text to convert to pinyin
+ * @param context Optional text surrounding target text
+ * @returns The pinyin representation of the text
+ */
+export async function getTextPinyin(
+  text: string,
+  context?: string,
+): Promise<string> {
+  return await request(`/words/pinyin`, "POST", {
+    text: text,
+    context: context,
+  });
+}
+
+/**
+ * Gets the translation of a piece of text
+ *
+ * @param text The text to translate
+ * @returns The translation of the text
+ */
+export async function getTranslation(text: string): Promise<string> {
+  return await request(`/words/translate`, "POST", { text: text });
 }

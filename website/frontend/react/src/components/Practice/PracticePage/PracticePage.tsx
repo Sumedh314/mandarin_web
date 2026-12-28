@@ -4,7 +4,7 @@ import PracticeArea from "../PracticeArea/PracticeArea";
 import { getVideoIdFromLink } from "../../../utils/utils";
 import InformationArea from "../Information/InformationArea/InformationArea";
 import { WordLookupContext } from "../WordLookupContext";
-import { getWordData } from "../../../api/routes/words";
+import { getTextPinyin, getTranslation, getWordData } from "../../../api/routes/words";
 
 export interface WordData {
   text?: string;
@@ -43,18 +43,30 @@ function PracticePage() {
   function handleWordLookup(id: number) {
     (async () => {
       const newWordData = await getWordData(id);
-      const formattedData: WordData = {
-        text: newWordData.text,
-        pinyin: newWordData.forms.map((form) => form.pinyin).join("; "),
-        translations: newWordData.forms
+      const formattedData: WordData = {};
+
+      if (
+        newWordData.hsk_old_level !== null ||
+        newWordData.hsk_new_level !== null
+      ) {
+        formattedData.text = newWordData.text;
+        formattedData.pinyin = newWordData.forms
+          .map((form) => form.pinyin)
+          .join("; ");
+        formattedData.translations = newWordData.forms
           .map((form) => form.translations)
-          .join("; "),
-        proficiency: newWordData.proficiency,
-        timesClicked: newWordData.times_clicked,
-        hskOldLevel: newWordData.hsk_old_level,
-        hskNewLevel: newWordData.hsk_new_level,
-      };
-      console.log(formattedData);
+          .join("; ");
+        formattedData.proficiency = newWordData.proficiency;
+        formattedData.timesClicked = newWordData.times_clicked;
+        formattedData.hskOldLevel = newWordData.hsk_old_level;
+        formattedData.hskNewLevel = newWordData.hsk_new_level;
+      } else {
+        formattedData.text = newWordData.text;
+        formattedData.pinyin = await getTextPinyin(newWordData.text);
+        formattedData.translations = await getTranslation(newWordData.text);
+        formattedData.proficiency = newWordData.proficiency;
+        formattedData.timesClicked = newWordData.times_clicked;
+      }
       setWordData(formattedData);
     })();
   }
