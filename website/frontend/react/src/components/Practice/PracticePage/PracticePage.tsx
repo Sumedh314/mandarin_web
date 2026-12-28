@@ -2,6 +2,7 @@ import { useState } from "react";
 import Inputs from "../Inputs/Inputs";
 import PracticeArea from "../PracticeArea/PracticeArea";
 import { getVideoIdFromLink } from "../../../utils/utils";
+import InformationArea from "../Information/InformationArea/InformationArea";
 
 function PracticePage() {
   const [text, setText] = useState("");
@@ -32,12 +33,11 @@ function PracticePage() {
         handleTextSubmit={handleTextSubmit}
         handleLinkSubmit={handleLinkSubmit}
       />
+      {(textShowing || transcriptShowing) && <InformationArea />}
       {transcriptShowing && videoId ? (
         <PracticeArea videoId={videoId} />
-      ) : textShowing && text.trim() !== "" ? (
-        <PracticeArea text={text} />
       ) : (
-        <></>
+        textShowing && text.trim() !== "" && <PracticeArea text={text} />
       )}
     </>
   );

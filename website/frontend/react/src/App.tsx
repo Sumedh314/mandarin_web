@@ -1,6 +1,6 @@
 import { useState } from "react";
 import NavBar from "./components/NavBar/NavBar";
-import PracticePage from "./components/PracticePage/PracticePage/PracticePage";
+import PracticePage from "./components/Practice/PracticePage/PracticePage";
 import AnalyticsPage from "./components/AnalyticsPage/AnalyticsPage";
 import DictionaryPage from "./components/DictionaryPage/DictionaryPage";
 import "./App.css";

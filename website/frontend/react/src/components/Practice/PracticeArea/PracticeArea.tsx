@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import styles from "./PracticeArea.module.css";
 import { filterText } from "../../../utils/utils";
 import { getTranscript } from "../../../api/routes/videos";
 import PracticeSegment from "../PracticeSegment/PracticeSegment";
@@ -11,6 +10,7 @@ import {
   getWordProficiencyLevels,
   segmentText,
 } from "../../../api/routes/words";
+import styles from "./PracticeArea.module.css";
 
 interface PracticeAreaProps {
   text?: string;
@@ -58,11 +58,11 @@ function PracticeArea({ text, videoId }: PracticeAreaProps) {
     } else if (videoId) {
       (async () => {
         const newTranscript = await getTranscript(videoId);
-        
+
         const allText = newTranscript.map((line) => line.text);
         const allSegmentedText = await segmentText(allText);
         setSegmentedText(allSegmentedText);
-        
+
         const allFilteredText = filterText(allSegmentedText.flat());
         setFilteredText(allFilteredText);
 
@@ -76,10 +76,11 @@ function PracticeArea({ text, videoId }: PracticeAreaProps) {
           Object.values(newWordIds),
         );
         setProficiencyLevels(newProficiencyLevels);
-        
-        const newSavedWordIds = await getSavedWordIds(Object.values(newWordIds));
+
+        const newSavedWordIds = await getSavedWordIds(
+          Object.values(newWordIds),
+        );
         setSavedWordIds(newSavedWordIds);
-        console.log("askdfj;alskdfjal;sdkfj");
         setTranscript(newTranscript);
       })();
     }
