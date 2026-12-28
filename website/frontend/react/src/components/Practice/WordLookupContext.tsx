@@ -1,0 +1,5 @@
+import { createContext } from "react";
+
+type LookupCallback = (id: number) => void;
+
+export const WordLookupContext = createContext<LookupCallback | null>(null);

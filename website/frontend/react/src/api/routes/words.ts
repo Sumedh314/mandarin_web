@@ -1,5 +1,27 @@
 import request from "../client.ts";
 
+interface WordData {
+  forms: [
+    {
+      bopomofo: string;
+      classifiers: string;
+      pinyin: string;
+      traditional: string;
+      translations: string;
+    },
+  ];
+  frequency: number;
+  hsk_new_level: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  hsk_old_level: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  id: number;
+  parts_of_speech: string;
+  proficiency: 0 | 1 | 2 | 3;
+  radical: string;
+  saved: boolean;
+  text: string;
+  times_clicked: number;
+}
+
 /**
  * Add a list of words to the database.
  *
@@ -8,6 +30,16 @@ import request from "../client.ts";
  */
 export async function addWords(words: Array<string>): Promise<string> {
   return await request("/words", "POST", words);
+}
+
+/**
+ * Get all the data of a word.
+ *
+ * @param wordId The ID of the word
+ * @returns The word's data
+ */
+export async function getWordData(wordId: number): Promise<WordData> {
+  return await request(`/words/learning/${wordId}`, "GET");
 }
 
 /**
