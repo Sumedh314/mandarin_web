@@ -1,0 +1,9 @@
+.transcriptLine {
+    padding-left: 3px;
+}
+
+.timestamp:hover {
+    cursor: pointer;
+    background-color: lightgray;
+    border-radius: 3px;
+}

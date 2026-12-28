@@ -1,0 +1,39 @@
+.word {
+    border-radius: 3px;
+    &:hover {
+        cursor: pointer;
+    }
+}
+
+.saved {
+    text-decoration: green underline;
+    text-underline-offset: 4px;
+}
+
+[data-proficiency='0'] {
+    background-color: lightblue;
+    &:hover {
+        background-color: #add8e670;
+    }
+}
+
+[data-proficiency='1'] {
+    background-color: #ffdd00;
+    &:hover {
+        background-color: #ffdd0070;
+    }
+}
+
+[data-proficiency='2'] {
+    background-color: #ffdd0080;
+    &:hover {
+        background-color: #ffdd0030;
+    }
+}
+
+[data-proficiency='3'] {
+    background-color: white;
+    &:hover {
+        background-color: lightgray;
+    }
+}

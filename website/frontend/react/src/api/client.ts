@@ -32,13 +32,17 @@ export async function request(
   }
   console.log(endpoint, options);
   
-  const requestResponse = await fetch(`${urlPrefix}${endpoint}`, options);
+  const response = await fetch(`${urlPrefix}${endpoint}`, options);
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
   
-  if (requestResponse.headers.get('content-type') == 'application/json') {
-    return await requestResponse.json();
+  if (response.headers.get('content-type') == 'application/json') {
+    return await response.json();
   }
   else {
-    return await requestResponse.text();
+    return await response.text();
   }
 }
 

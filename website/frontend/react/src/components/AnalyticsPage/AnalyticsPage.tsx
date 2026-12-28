@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { getHskLevels } from '../../api/routes/words';
-import './AnalyticsPage.module.css';
+import { useEffect, useState } from "react";
+import { getHskLevels } from "../../api/routes/words";
+import "./AnalyticsPage.module.css";
 
 function AnalyticsPage() {
   type percentagesType = Record<string, Record<number, Record<string, number>>>;
@@ -11,12 +11,10 @@ function AnalyticsPage() {
     (async () => {
       setPercentages(await getHskLevels());
     })();
-
-    console.log(percentages);
   }, []);
 
   return (
-    <table style={{marginTop: '5px'}}>
+    <table style={{ marginTop: "5px" }}>
       <thead>
         <tr>
           <th rowSpan={2}>HSK Level</th>
@@ -33,37 +31,41 @@ function AnalyticsPage() {
         </tr>
       </thead>
       <tbody>
-        {Object.keys(percentages).length > 0 && levels.map(level => {
-          const oldLevel = percentages.old[level];
-          const newLevel = percentages.new[level];
-          const formatPercentage = (value: number) => `${Math.round(value * 100) / 100}%`;
+        {Object.keys(percentages).length > 0 &&
+          levels.map((level) => {
+            const oldLevel = percentages.old[level];
+            const newLevel = percentages.new[level];
+            const formatPercentage = (value: number) =>
+              `${Math.round(value * 100) / 100}%`;
 
-          return (
-            <tr key={level}>
-              <td>HSK {level}</td>
-              <td>{formatPercentage(oldLevel.learning)}</td>
-              <td>{formatPercentage(oldLevel.mastered)}</td>
-              <td>{formatPercentage(oldLevel.total)}</td>
-              <td>{formatPercentage(newLevel.learning)}</td>
-              <td>{formatPercentage(newLevel.mastered)}</td>
-              <td>{formatPercentage(newLevel.total)}</td>
-            </tr>
-          );
-        })}
-        {Object.keys(percentages).length > 0 && (() => {
-          const newLevel = percentages.new[7];
-          const formatPercentage = (value: number) => `${Math.round(value * 100) / 100}%`;
+            return (
+              <tr key={level}>
+                <td>HSK {level}</td>
+                <td>{formatPercentage(oldLevel.learning)}</td>
+                <td>{formatPercentage(oldLevel.mastered)}</td>
+                <td>{formatPercentage(oldLevel.total)}</td>
+                <td>{formatPercentage(newLevel.learning)}</td>
+                <td>{formatPercentage(newLevel.mastered)}</td>
+                <td>{formatPercentage(newLevel.total)}</td>
+              </tr>
+            );
+          })}
+        {Object.keys(percentages).length > 0 &&
+          (() => {
+            const newLevel = percentages.new[7];
+            const formatPercentage = (value: number) =>
+              `${Math.round(value * 100) / 100}%`;
 
-          return (
-            <tr>
-              <td>HSK 7-9</td>
-              <td colSpan={3}>N/A</td>
-              <td>{formatPercentage(newLevel.learning)}</td>
-              <td>{formatPercentage(newLevel.mastered)}</td>
-              <td>{formatPercentage(newLevel.total)}</td>
-            </tr>
-          );
-        })()}
+            return (
+              <tr>
+                <td>HSK 7-9</td>
+                <td colSpan={3}>N/A</td>
+                <td>{formatPercentage(newLevel.learning)}</td>
+                <td>{formatPercentage(newLevel.mastered)}</td>
+                <td>{formatPercentage(newLevel.total)}</td>
+              </tr>
+            );
+          })()}
       </tbody>
     </table>
   );
