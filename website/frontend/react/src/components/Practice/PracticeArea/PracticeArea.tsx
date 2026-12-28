@@ -12,48 +12,64 @@ import {
 } from "../../../api/routes/words";
 import styles from "./PracticeArea.module.css";
 
+export interface PracticeData {
+  segmentedText: string[] | string[][];
+  filteredText: string[];
+  wordIds: Record<string, number>;
+  proficiencyLevels: Record<number, 0 | 1 | 2 | 3>;
+  savedWordIds: number[];
+}
+
 interface PracticeAreaProps {
   text?: string;
   videoId?: string;
 }
 
 function PracticeArea({ text, videoId }: PracticeAreaProps) {
-  const [segmentedText, setSegmentedText] = useState<
-    Array<string> | Array<Array<string>>
-  >([]);
-  const [filteredText, setFilteredText] = useState<Array<string>>([]);
-  const [wordIds, setWordIds] = useState<Record<string, number>>({});
-  const [proficiencyLevels, setProficiencyLevels] = useState<
-    Record<number, 0 | 1 | 2 | 3>
-  >({});
-  const [savedWordIds, setSavedWordIds] = useState<Array<number>>([]);
+  const [practiceData, setPracticeData] = useState<PracticeData>({
+    segmentedText: [],
+    filteredText: [],
+    wordIds: {},
+    proficiencyLevels: {},
+    savedWordIds: [],
+  });
   const [transcript, setTranscript] = useState<
     Array<{ start: number; text: string; duration: number }>
   >([]);
 
   useEffect(() => {
+    const newPracticeData: PracticeData = {
+      segmentedText: [],
+      filteredText: [],
+      wordIds: {},
+      proficiencyLevels: {},
+      savedWordIds: [],
+    };
+
     if (text) {
       (async () => {
         const newSegmentedText = await segmentText(text);
-        setSegmentedText(newSegmentedText);
+        newPracticeData.segmentedText = newSegmentedText;
 
         const newFilteredText = filterText(newSegmentedText as string[]);
-        setFilteredText(newFilteredText);
+        newPracticeData.filteredText = newFilteredText;
 
         await addWords(newFilteredText);
 
         const newWordIds = await getWordIds(newFilteredText);
-        setWordIds(newWordIds);
+        newPracticeData.wordIds = newWordIds;
 
         const newProficiencyLevels = await getWordProficiencyLevels(
           Object.values(newWordIds),
         );
-        setProficiencyLevels(newProficiencyLevels);
+        newPracticeData.proficiencyLevels = newProficiencyLevels;
 
         const newSavedwordIds = await getSavedWordIds(
           Object.values(newWordIds),
         );
-        setSavedWordIds(newSavedwordIds);
+        newPracticeData.savedWordIds = newSavedwordIds;
+
+        setPracticeData(newPracticeData);
       })();
     } else if (videoId) {
       (async () => {
@@ -61,27 +77,30 @@ function PracticeArea({ text, videoId }: PracticeAreaProps) {
 
         const allText = newTranscript.map((line) => line.text);
         const allSegmentedText = await segmentText(allText);
-        setSegmentedText(allSegmentedText);
+        newPracticeData.segmentedText = allSegmentedText;
 
         const allFilteredText = filterText(allSegmentedText.flat());
-        setFilteredText(allFilteredText);
+        newPracticeData.filteredText = allFilteredText;
 
         await addWords(allFilteredText);
 
         const allWords = Array.from(new Set(allFilteredText));
         const newWordIds = await getWordIds(allWords);
-        setWordIds(newWordIds);
+        newPracticeData.wordIds = newWordIds;
 
         const newProficiencyLevels = await getWordProficiencyLevels(
           Object.values(newWordIds),
         );
-        setProficiencyLevels(newProficiencyLevels);
+        newPracticeData.proficiencyLevels = newProficiencyLevels;
 
         const newSavedWordIds = await getSavedWordIds(
           Object.values(newWordIds),
         );
-        setSavedWordIds(newSavedWordIds);
+        newPracticeData.savedWordIds = newSavedWordIds;
+
         setTranscript(newTranscript);
+
+        setPracticeData(newPracticeData);
       })();
     }
   }, [text, videoId]);
@@ -91,22 +110,20 @@ function PracticeArea({ text, videoId }: PracticeAreaProps) {
       <div id={styles.textArea}>
         {text ? (
           <PracticeSegment
-            segmentedText={segmentedText as string[]}
-            filteredText={filteredText}
-            wordIds={wordIds}
-            savedWordIds={savedWordIds}
-            proficiencyLevels={proficiencyLevels}
+            practiceData={{
+              ...practiceData,
+              segmentedText: practiceData.segmentedText as string[],
+            }}
             wordIndex={0}
           />
         ) : (
           <Transcript
             key={0}
             transcript={transcript}
-            segmentedText={segmentedText as string[][]}
-            filteredText={filteredText}
-            wordIds={wordIds}
-            savedWordIds={savedWordIds}
-            proficiencyLevels={proficiencyLevels}
+            practiceData={{
+              ...practiceData,
+              segmentedText: practiceData.segmentedText as string[][],
+            }}
             wordIndex={0}
           />
         )}

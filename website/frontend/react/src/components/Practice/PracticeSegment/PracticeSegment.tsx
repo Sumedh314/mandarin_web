@@ -1,20 +1,23 @@
+import type { PracticeData } from "../PracticeArea/PracticeArea";
 import Word from "../Word/Word";
 
-interface PracticeSegmentProps {
+type PracticeSegmentData = Omit<PracticeData, "segmentedText"> & {
   segmentedText: string[];
-  filteredText: string[];
-  wordIds: Record<string, number>;
-  proficiencyLevels: Record<number, 0 | 1 | 2 | 3>;
-  savedWordIds: number[];
+};
+
+interface PracticeSegmentProps {
+  practiceData: PracticeSegmentData;
   wordIndex: number;
 }
 
 function PracticeSegment({
-  segmentedText,
-  filteredText,
-  wordIds,
-  proficiencyLevels,
-  savedWordIds,
+  practiceData: {
+    segmentedText,
+    filteredText,
+    wordIds,
+    proficiencyLevels,
+    savedWordIds,
+  },
   wordIndex,
 }: PracticeSegmentProps) {
   return (
@@ -35,7 +38,7 @@ function PracticeSegment({
             />
           );
         } else if (token == "\n") {
-          return <br key={index}/>;
+          return <br key={index} />;
         } else {
           return <span key={index}>{token}</span>;
         }

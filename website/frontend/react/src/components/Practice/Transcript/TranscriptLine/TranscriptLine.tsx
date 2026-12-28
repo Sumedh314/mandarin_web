@@ -1,24 +1,21 @@
 import { formatTimestamp } from "../../../../utils/utils";
+import type { PracticeData } from "../../PracticeArea/PracticeArea";
 import PracticeSegment from "../../PracticeSegment/PracticeSegment";
 import styles from "./TranscriptLine.module.css";
 
+type PracticeTranscriptLineData = Omit<PracticeData, "segmentedText"> & {
+  segmentedText: string[];
+};
+
 interface TranscriptLineProps {
   timestamp: string;
-  segmentedText: string[];
-  filteredText: string[];
-  wordIds: Record<string, number>;
-  proficiencyLevels: Record<number, 0 | 1 | 2 | 3>;
-  savedWordIds: number[];
+  practiceData: PracticeTranscriptLineData;
   wordIndex: number;
 }
 
 function TranscriptLine({
   timestamp,
-  segmentedText,
-  filteredText,
-  wordIds,
-  proficiencyLevels,
-  savedWordIds,
+  practiceData,
   wordIndex,
 }: TranscriptLineProps) {
   return (
@@ -26,11 +23,7 @@ function TranscriptLine({
       <Timestamp timestamp={timestamp} />
       <span> </span>
       <PracticeSegment
-        segmentedText={segmentedText}
-        filteredText={filteredText}
-        wordIds={wordIds}
-        proficiencyLevels={proficiencyLevels}
-        savedWordIds={savedWordIds}
+        practiceData={practiceData}
         wordIndex={wordIndex}
       />
     </span>

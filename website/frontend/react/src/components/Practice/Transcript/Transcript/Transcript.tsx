@@ -1,44 +1,37 @@
 import { Fragment } from "react";
 import TranscriptLine from "../TranscriptLine/TranscriptLine";
+import type { PracticeData } from "../../PracticeArea/PracticeArea";
+
+type PracticeTranscriptData = Omit<PracticeData, "segmentedText"> & {
+  segmentedText: string[][];
+};
 
 interface TranscriptProps {
   transcript: Array<{ start: number; text: string; duration: number }>;
-  segmentedText: string[][];
-  filteredText: string[];
-  wordIds: Record<string, number>;
-  proficiencyLevels: Record<number, 0 | 1 | 2 | 3>;
-  savedWordIds: number[];
+  practiceData: PracticeTranscriptData;
   wordIndex: number;
 }
 
-function Transcript({
-  transcript,
-  segmentedText,
-  filteredText,
-  wordIds,
-  proficiencyLevels,
-  savedWordIds,
-  wordIndex,
-}: TranscriptProps) {
+function Transcript({ transcript, practiceData, wordIndex }: TranscriptProps) {
   return transcript.map((line, index) => {
+    const transcriptLinePracticeData = {
+      ...practiceData,
+      segmentedText: practiceData.segmentedText[index],
+    };
     try {
       return (
         <Fragment key={index}>
           <TranscriptLine
             timestamp={String(line.start)}
-            segmentedText={segmentedText[index]}
-            filteredText={filteredText}
-            wordIds={wordIds}
-            proficiencyLevels={proficiencyLevels}
-            savedWordIds={savedWordIds}
+            practiceData={transcriptLinePracticeData}
             wordIndex={wordIndex}
           />
           <br />
         </Fragment>
       );
     } finally {
-      wordIndex += segmentedText[index].filter(
-        (segment) => wordIds[segment] !== undefined,
+      wordIndex += transcriptLinePracticeData.segmentedText.filter(
+        (segment) => transcriptLinePracticeData.wordIds[segment] !== undefined,
       ).length;
     }
   });
