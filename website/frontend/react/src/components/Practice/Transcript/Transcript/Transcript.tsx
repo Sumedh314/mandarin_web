@@ -10,9 +10,15 @@ interface TranscriptProps {
   transcript: Array<{ start: number; text: string; duration: number }>;
   practiceData: PracticeTranscriptData;
   wordIndex: number;
+  locationMarkerIndex: number;
 }
 
-function Transcript({ transcript, practiceData, wordIndex }: TranscriptProps) {
+function Transcript({
+  transcript,
+  practiceData,
+  wordIndex,
+  locationMarkerIndex,
+}: TranscriptProps) {
   return transcript.map((line, index) => {
     const transcriptLinePracticeData = {
       ...practiceData,
@@ -25,6 +31,7 @@ function Transcript({ transcript, practiceData, wordIndex }: TranscriptProps) {
             timestamp={String(line.start)}
             practiceData={transcriptLinePracticeData}
             wordIndex={wordIndex}
+            locationMarkerIndex={locationMarkerIndex}
           />
           <br />
         </Fragment>

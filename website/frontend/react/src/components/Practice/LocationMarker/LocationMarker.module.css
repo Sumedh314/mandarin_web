@@ -1,0 +1,7 @@
+#locationMarker {
+    position: absolute;
+    font-size: larger;
+    color: red;
+    transform: translate(-8px, 1px);
+    user-select: none;
+}

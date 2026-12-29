@@ -11,12 +11,14 @@ interface TranscriptLineProps {
   timestamp: string;
   practiceData: PracticeTranscriptLineData;
   wordIndex: number;
+  locationMarkerIndex: number;
 }
 
 function TranscriptLine({
   timestamp,
   practiceData,
   wordIndex,
+  locationMarkerIndex
 }: TranscriptLineProps) {
   return (
     <span className={styles.transcriptLine}>
@@ -25,6 +27,7 @@ function TranscriptLine({
       <PracticeSegment
         practiceData={practiceData}
         wordIndex={wordIndex}
+        locationMarkerIndex={locationMarkerIndex}
       />
     </span>
   );

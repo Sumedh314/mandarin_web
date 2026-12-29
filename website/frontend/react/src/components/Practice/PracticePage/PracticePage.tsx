@@ -4,7 +4,11 @@ import PracticeArea from "../PracticeArea/PracticeArea";
 import { getVideoIdFromLink } from "../../../utils/utils";
 import InformationArea from "../Information/InformationArea/InformationArea";
 import { WordLookupContext } from "../WordLookupContext";
-import { getTextPinyin, getTranslation, getWordData } from "../../../api/routes/words";
+import {
+  getTextPinyin,
+  getTranslation,
+  getWordData,
+} from "../../../api/routes/words";
 
 export interface WordData {
   text?: string;
@@ -22,11 +26,13 @@ function PracticePage() {
   const [textShowing, setTextShowing] = useState(false);
   const [transcriptShowing, setTranscriptShowing] = useState(false);
   const [wordData, setWordData] = useState<WordData>({});
+  const [currentIndex, setCurrentIndex] = useState(-1);
 
   function handleTextSubmit(text: string) {
     setText(text);
     setTextShowing(true);
     setTranscriptShowing(false);
+    setCurrentIndex(-1);
   }
 
   function handleLinkSubmit(link: string) {
@@ -38,9 +44,10 @@ function PracticePage() {
     } else {
       alert("Invalid link");
     }
+    setCurrentIndex(-1);
   }
 
-  function handleWordLookup(id: number) {
+  function handleWordLookup(id: number, index: number) {
     (async () => {
       const newWordData = await getWordData(id);
       const formattedData: WordData = {};
@@ -69,6 +76,10 @@ function PracticePage() {
       }
       setWordData(formattedData);
     })();
+
+    if (index > currentIndex) {
+      setCurrentIndex(index);
+    }
   }
 
   return (
@@ -101,9 +112,12 @@ function PracticePage() {
         )
       )}
       {transcriptShowing && videoId ? (
-        <PracticeArea videoId={videoId} />
+        <PracticeArea videoId={videoId} currentIndex={currentIndex} />
       ) : (
-        textShowing && text.trim() !== "" && <PracticeArea text={text} />
+        textShowing &&
+        text.trim() !== "" && (
+          <PracticeArea text={text} currentIndex={currentIndex} />
+        )
       )}
     </WordLookupContext>
   );

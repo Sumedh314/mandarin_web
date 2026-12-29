@@ -8,6 +8,7 @@ type PracticeSegmentData = Omit<PracticeData, "segmentedText"> & {
 interface PracticeSegmentProps {
   practiceData: PracticeSegmentData;
   wordIndex: number;
+  locationMarkerIndex: number;
 }
 
 function PracticeSegment({
@@ -19,24 +20,29 @@ function PracticeSegment({
     savedWordIds,
   },
   wordIndex,
+  locationMarkerIndex
 }: PracticeSegmentProps) {
   return (
     <span>
       {segmentedText.map((token, index) => {
         if (filteredText.includes(token)) {
-          wordIndex++;
-          const wordId = wordIds[token];
+          try {
+            const wordId = wordIds[token];
 
-          return (
-            <Word
-              key={index}
-              id={wordId}
-              text={token}
-              proficiency={proficiencyLevels[wordId]}
-              saved={savedWordIds.includes(wordId)}
-              index={wordIndex}
-            />
-          );
+            return (
+              <Word
+                key={index}
+                id={wordId}
+                text={token}
+                proficiency={proficiencyLevels[wordId]}
+                saved={savedWordIds.includes(wordId)}
+                index={wordIndex}
+                locationMarkerIndex={locationMarkerIndex}
+              />
+            );
+          } finally {
+            wordIndex++;
+          }
         } else if (token == "\n") {
           return <br key={index} />;
         } else {

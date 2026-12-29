@@ -23,9 +23,10 @@ export interface PracticeData {
 interface PracticeAreaProps {
   text?: string;
   videoId?: string;
+  currentIndex: number;
 }
 
-function PracticeArea({ text, videoId }: PracticeAreaProps) {
+function PracticeArea({ text, videoId, currentIndex }: PracticeAreaProps) {
   const [practiceData, setPracticeData] = useState<PracticeData>({
     segmentedText: [],
     filteredText: [],
@@ -46,63 +47,39 @@ function PracticeArea({ text, videoId }: PracticeAreaProps) {
       savedWordIds: [],
     };
 
-    if (text) {
-      (async () => {
-        const newSegmentedText = await segmentText(text);
-        newPracticeData.segmentedText = newSegmentedText;
+    (async () => {
+      if (text) {
+        newPracticeData.segmentedText = await segmentText(text);
 
-        const newFilteredText = filterText(newSegmentedText as string[]);
-        newPracticeData.filteredText = newFilteredText;
-
-        await addWords(newFilteredText);
-
-        const newWordIds = await getWordIds(newFilteredText);
-        newPracticeData.wordIds = newWordIds;
-
-        const newProficiencyLevels = await getWordProficiencyLevels(
-          Object.values(newWordIds),
+        newPracticeData.filteredText = filterText(
+          newPracticeData.segmentedText as string[],
         );
-        newPracticeData.proficiencyLevels = newProficiencyLevels;
-
-        const newSavedwordIds = await getSavedWordIds(
-          Object.values(newWordIds),
-        );
-        newPracticeData.savedWordIds = newSavedwordIds;
-
-        setPracticeData(newPracticeData);
-      })();
-    } else if (videoId) {
-      (async () => {
+      } else if (videoId) {
         const newTranscript = await getTranscript(videoId);
 
         const allText = newTranscript.map((line) => line.text);
-        const allSegmentedText = await segmentText(allText);
-        newPracticeData.segmentedText = allSegmentedText;
+        newPracticeData.segmentedText = await segmentText(allText);
 
-        const allFilteredText = filterText(allSegmentedText.flat());
-        newPracticeData.filteredText = allFilteredText;
-
-        await addWords(allFilteredText);
-
-        const allWords = Array.from(new Set(allFilteredText));
-        const newWordIds = await getWordIds(allWords);
-        newPracticeData.wordIds = newWordIds;
-
-        const newProficiencyLevels = await getWordProficiencyLevels(
-          Object.values(newWordIds),
+        newPracticeData.filteredText = filterText(
+          newPracticeData.segmentedText.flat(),
         );
-        newPracticeData.proficiencyLevels = newProficiencyLevels;
-
-        const newSavedWordIds = await getSavedWordIds(
-          Object.values(newWordIds),
-        );
-        newPracticeData.savedWordIds = newSavedWordIds;
-
         setTranscript(newTranscript);
+      }
 
-        setPracticeData(newPracticeData);
-      })();
-    }
+      await addWords(newPracticeData.filteredText);
+
+      newPracticeData.wordIds = await getWordIds(newPracticeData.filteredText);
+
+      newPracticeData.proficiencyLevels = await getWordProficiencyLevels(
+        Object.values(newPracticeData.wordIds),
+      );
+
+      newPracticeData.savedWordIds = await getSavedWordIds(
+        Object.values(newPracticeData.wordIds),
+      );
+
+      setPracticeData(newPracticeData);
+    })();
   }, [text, videoId]);
 
   return (
@@ -115,17 +92,23 @@ function PracticeArea({ text, videoId }: PracticeAreaProps) {
               segmentedText: practiceData.segmentedText as string[],
             }}
             wordIndex={0}
+            locationMarkerIndex={currentIndex}
           />
         ) : (
-          <Transcript
-            key={0}
-            transcript={transcript}
-            practiceData={{
-              ...practiceData,
-              segmentedText: practiceData.segmentedText as string[][],
-            }}
-            wordIndex={0}
-          />
+          transcript.length > 0 &&
+          Array.isArray(practiceData.segmentedText) &&
+          practiceData.segmentedText.length === transcript.length && (
+            <Transcript
+              key={0}
+              transcript={transcript}
+              practiceData={{
+                ...practiceData,
+                segmentedText: practiceData.segmentedText as string[][],
+              }}
+              wordIndex={0}
+              locationMarkerIndex={currentIndex}
+            />
+          )
         )}
       </div>
     </div>
