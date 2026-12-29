@@ -3,7 +3,6 @@ import Inputs from "../Inputs/Inputs";
 import PracticeArea from "../PracticeArea/PracticeArea";
 import { getVideoIdFromLink } from "../../../utils/utils";
 import InformationArea from "../Information/InformationArea/InformationArea";
-import { WordLookupContext } from "../WordLookupContext";
 import {
   getTextPinyin,
   getTranslation,
@@ -47,7 +46,7 @@ function PracticePage() {
     setCurrentIndex(-1);
   }
 
-  function handleWordLookup(id: number, index: number) {
+  function updateTranslations(id: number, index: number) {
     (async () => {
       const newWordData = await getWordData(id);
       const formattedData: WordData = {};
@@ -83,7 +82,7 @@ function PracticePage() {
   }
 
   return (
-    <WordLookupContext value={handleWordLookup}>
+    <>
       <Inputs
         handleTextSubmit={handleTextSubmit}
         handleLinkSubmit={handleLinkSubmit}
@@ -112,14 +111,22 @@ function PracticePage() {
         )
       )}
       {transcriptShowing && videoId ? (
-        <PracticeArea videoId={videoId} currentIndex={currentIndex} />
+        <PracticeArea
+          videoId={videoId}
+          currentIndex={currentIndex}
+          updateTranslations={updateTranslations}
+        />
       ) : (
         textShowing &&
         text.trim() !== "" && (
-          <PracticeArea text={text} currentIndex={currentIndex} />
+          <PracticeArea
+            text={text}
+            currentIndex={currentIndex}
+            updateTranslations={updateTranslations}
+          />
         )
       )}
-    </WordLookupContext>
+    </>
   );
 }
 

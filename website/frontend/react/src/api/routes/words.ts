@@ -67,6 +67,23 @@ export async function getWordProficiencyLevels(
 }
 
 /**
+ * Update proficiency levels for words before and at the selected word.
+ *
+ * @param previousWordIds IDs of words before the selected word
+ * @param currentWordId ID of the selected word
+ * @returns The updated proficiency levels
+ */
+export async function updateWordProficiencyLevels(
+  previousWordIds: number[],
+  currentWordId: number,
+): Promise<Record<number, 0 | 1 | 2 | 3>> {
+  return await request(`/words/learning/proficiency-levels`, "PATCH", {
+    previousWordIds,
+    currentWordId,
+  });
+}
+
+/**
  * Get a list of word IDs that the user has saved from the given list.
  *
  * @param wordIds Word IDs to check

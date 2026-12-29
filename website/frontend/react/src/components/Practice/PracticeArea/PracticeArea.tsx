@@ -9,8 +9,10 @@ import {
   getWordIds,
   getWordProficiencyLevels,
   segmentText,
+  updateWordProficiencyLevels,
 } from "../../../api/routes/words";
 import styles from "./PracticeArea.module.css";
+import { WordLookupContext } from "../WordLookupContext";
 
 export interface PracticeData {
   segmentedText: string[] | string[][];
@@ -24,9 +26,15 @@ interface PracticeAreaProps {
   text?: string;
   videoId?: string;
   currentIndex: number;
+  updateTranslations: (id: number, index: number) => void;
 }
 
-function PracticeArea({ text, videoId, currentIndex }: PracticeAreaProps) {
+function PracticeArea({
+  text,
+  videoId,
+  currentIndex,
+  updateTranslations,
+}: PracticeAreaProps) {
   const [practiceData, setPracticeData] = useState<PracticeData>({
     segmentedText: [],
     filteredText: [],
@@ -37,6 +45,30 @@ function PracticeArea({ text, videoId, currentIndex }: PracticeAreaProps) {
   const [transcript, setTranscript] = useState<
     Array<{ start: number; text: string; duration: number }>
   >([]);
+
+  async function handleWordSelect(id: number, index: number) {
+    const previousWordIds =
+      index > currentIndex
+        ? practiceData.filteredText
+            .slice(currentIndex + 1, index)
+            .map((word) => practiceData.wordIds[word])
+        : [];
+
+    const newProficiencyLevels = await updateWordProficiencyLevels(
+      previousWordIds,
+      id,
+    );
+
+    const newPracticeData = { ...practiceData };
+    for (const id of Object.keys(newProficiencyLevels)) {
+      const wordId = Number(id);
+      newPracticeData.proficiencyLevels[wordId] = newProficiencyLevels[wordId];
+    }
+    console.log(newPracticeData);
+
+    setPracticeData(newPracticeData);
+    updateTranslations(id, index);
+  }
 
   useEffect(() => {
     const newPracticeData: PracticeData = {
@@ -83,35 +115,37 @@ function PracticeArea({ text, videoId, currentIndex }: PracticeAreaProps) {
   }, [text, videoId]);
 
   return (
-    <div id={styles.practiceArea}>
-      <div id={styles.textArea}>
-        {text ? (
-          <PracticeSegment
-            practiceData={{
-              ...practiceData,
-              segmentedText: practiceData.segmentedText as string[],
-            }}
-            wordIndex={0}
-            locationMarkerIndex={currentIndex}
-          />
-        ) : (
-          transcript.length > 0 &&
-          Array.isArray(practiceData.segmentedText) &&
-          practiceData.segmentedText.length === transcript.length && (
-            <Transcript
-              key={0}
-              transcript={transcript}
+    <WordLookupContext value={handleWordSelect}>
+      <div id={styles.practiceArea}>
+        <div id={styles.textArea}>
+          {text ? (
+            <PracticeSegment
               practiceData={{
                 ...practiceData,
-                segmentedText: practiceData.segmentedText as string[][],
+                segmentedText: practiceData.segmentedText as string[],
               }}
               wordIndex={0}
               locationMarkerIndex={currentIndex}
             />
-          )
-        )}
+          ) : (
+            transcript.length > 0 &&
+            Array.isArray(practiceData.segmentedText) &&
+            practiceData.segmentedText.length === transcript.length && (
+              <Transcript
+                key={0}
+                transcript={transcript}
+                practiceData={{
+                  ...practiceData,
+                  segmentedText: practiceData.segmentedText as string[][],
+                }}
+                wordIndex={0}
+                locationMarkerIndex={currentIndex}
+              />
+            )
+          )}
+        </div>
       </div>
-    </div>
+    </WordLookupContext>
   );
 }
 

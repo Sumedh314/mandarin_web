@@ -27,9 +27,7 @@ function Word({
       {locationMarkerIndex == -1 && index == 0 && <LocationMarker />}
       <span
         className={saved ? styles.word + " " + styles.saved : styles.word}
-        data-id={id}
         data-proficiency={proficiency}
-        data-index={index}
         onClick={() => onSelect?.(id, index)}
       >
         {text}
