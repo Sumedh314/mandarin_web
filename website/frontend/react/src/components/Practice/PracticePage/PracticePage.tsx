@@ -8,6 +8,7 @@ import {
   getTranslation,
   getWordData,
 } from "../../../api/routes/words";
+import Video from "../Video/Video";
 
 export interface WordData {
   text?: string;
@@ -87,6 +88,7 @@ function PracticePage() {
         handleTextSubmit={handleTextSubmit}
         handleLinkSubmit={handleLinkSubmit}
       />
+      {transcriptShowing && <Video videoId={videoId}/>}
       {textShowing ? (
         <InformationArea
           text={wordData.text}
