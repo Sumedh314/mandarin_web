@@ -121,7 +121,7 @@ function PracticeArea({
     <WordLookupContext value={handleWordSelect}>
       <div id={styles.practiceArea}>
         <div id={styles.textArea}>
-          {text ? (
+          {text && !flashcardsShowing ? (
             <PracticeSegment
               practiceData={{
                 ...practiceData,
@@ -145,7 +145,17 @@ function PracticeArea({
                 locationMarkerIndex={currentIndex}
               />
             ) : flashcardsShowing && (
-              <Ratings reviewTimes={[1, 2, 3, 4]}/>
+              <>
+                <PracticeSegment
+                  practiceData={{
+                    ...practiceData,
+                    segmentedText: practiceData.segmentedText as string[],
+                  }}
+                  wordIndex={0}
+                  locationMarkerIndex={currentIndex}
+                />
+                <Ratings reviewTimes={[1, 2, 3, 4]}/>
+              </>
             )
           )}
         </div>

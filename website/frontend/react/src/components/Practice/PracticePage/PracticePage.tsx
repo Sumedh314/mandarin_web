@@ -86,6 +86,14 @@ function PracticePage() {
     }
   }
 
+  function setFlashcardText()  {
+    (async() => {
+      setText("kjhgjkhgkjhgkjhgkjhg");
+      setTextShowing(true);
+    })();
+    setFlashcardsShowing(true);
+  }
+
   useEffect(() => {
     (async () => {
       const dueCards = await getDueFlashcards();
@@ -101,9 +109,7 @@ function PracticePage() {
       />
       <ReviewFlashcardsButton
         numCardsDue={numCardsDue}
-        handleClick={() => {
-          setFlashcardsShowing(true);
-        }}
+        handleClick={setFlashcardText}
       />
       {transcriptShowing && <Video videoId={videoId} />}
       {textShowing ? (
