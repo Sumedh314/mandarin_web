@@ -26,6 +26,34 @@ export function formatTimestamp(timestamp: string | number): string {
 }
 
 /**
+ * Round a number of seconds to minutes, hours, days, months, or years.
+ * 
+ * @param seconds Number of seconds
+ * @returns A string with seconds rounded
+ */
+export function formatSeconds(seconds: number): string {
+    const timeFrames = ['y', 'mo', 'd', 'h', 'm'];
+    const divisionFactors = [31536000, 2592000, 86400, 3600, 60];
+
+    let index = 0;
+    for (const factor of divisionFactors) {
+        if (seconds / factor >= 1) {
+            let time = Math.round(seconds / factor * 10) / 10;
+            let timeFrame = timeFrames[index];
+
+            if (time == divisionFactors[index - 1] / factor) {
+                time = 1;
+                timeFrame = timeFrames[index - 1];
+            }
+            
+            return `${time}${timeFrame}`;
+        }
+        index++;
+    }
+    return '<1m';
+}
+
+/**
  * Filter out items from the original list that are not entirely made of
  * Mandarin characters.
  *

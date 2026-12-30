@@ -1,0 +1,50 @@
+#ratings {
+    /* display: none; */
+    gap: 10px;
+    justify-self: center;
+}
+
+.cardRating {
+    display: block;
+    width: 60px;
+    height: 60px;
+    border: 2px solid;
+    border-radius: 5px;
+
+    p {
+        margin-top: 0px;
+        margin-bottom: 8px;
+    }
+}
+
+#ratingAgain {
+    border-color: red;
+    * {
+        pointer-events: none;
+    }
+}
+
+#ratingHard {
+    border-color: black;
+    * {
+        pointer-events: none;
+    }
+}
+
+#ratingGood {
+    border-color: green;
+    * {
+        pointer-events: none;
+    }
+}
+
+#ratingEasy {
+    border-color: blue;
+    * {
+        pointer-events: none;
+    }
+}
+
+#exit {
+    margin-top: 100%;
+}

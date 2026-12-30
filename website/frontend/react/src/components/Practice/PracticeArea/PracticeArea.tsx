@@ -13,6 +13,7 @@ import {
 } from "../../../api/routes/words";
 import styles from "./PracticeArea.module.css";
 import { WordLookupContext } from "../WordLookupContext";
+import Ratings from "../Flashcards/Ratings/Ratings";
 
 export interface PracticeData {
   segmentedText: string[] | string[][];
@@ -27,6 +28,7 @@ interface PracticeAreaProps {
   videoId?: string;
   currentIndex: number;
   updateTranslations: (id: number, index: number) => void;
+  flashcardsShowing: boolean;
 }
 
 function PracticeArea({
@@ -34,6 +36,7 @@ function PracticeArea({
   videoId,
   currentIndex,
   updateTranslations,
+  flashcardsShowing,
 }: PracticeAreaProps) {
   const [practiceData, setPracticeData] = useState<PracticeData>({
     segmentedText: [],
@@ -128,7 +131,7 @@ function PracticeArea({
               locationMarkerIndex={currentIndex}
             />
           ) : (
-            transcript.length > 0 &&
+            transcript.length > 0 ?
             Array.isArray(practiceData.segmentedText) &&
             practiceData.segmentedText.length === transcript.length && (
               <Transcript
@@ -141,6 +144,8 @@ function PracticeArea({
                 wordIndex={0}
                 locationMarkerIndex={currentIndex}
               />
+            ) : flashcardsShowing && (
+              <Ratings reviewTimes={[1, 2, 3, 4]}/>
             )
           )}
         </div>

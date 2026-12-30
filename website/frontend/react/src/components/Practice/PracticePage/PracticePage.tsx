@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Inputs from "../Inputs/Inputs";
 import PracticeArea from "../PracticeArea/PracticeArea";
 import { getVideoIdFromLink } from "../../../utils/utils";
@@ -9,6 +9,8 @@ import {
   getWordData,
 } from "../../../api/routes/words";
 import Video from "../Video/Video";
+import ReviewFlashcardsButton from "../Flashcards/ReviewFlashcardsButton/ReviewFlashcardsButton";
+import { getDueFlashcards } from "../../../api/routes/flashcards";
 
 export interface WordData {
   text?: string;
@@ -25,8 +27,10 @@ function PracticePage() {
   const [videoId, setVideoId] = useState("");
   const [textShowing, setTextShowing] = useState(false);
   const [transcriptShowing, setTranscriptShowing] = useState(false);
+  const [flashcardsShowing, setFlashcardsShowing] = useState(false);
   const [wordData, setWordData] = useState<WordData>({});
   const [currentIndex, setCurrentIndex] = useState(-1);
+  const [numCardsDue, setNumCardsDue] = useState(0);
 
   function handleTextSubmit(text: string) {
     setText(text);
@@ -82,13 +86,26 @@ function PracticePage() {
     }
   }
 
+  useEffect(() => {
+    (async () => {
+      const dueCards = await getDueFlashcards();
+      setNumCardsDue(dueCards.length);
+    })();
+  }, []);
+
   return (
     <>
       <Inputs
         handleTextSubmit={handleTextSubmit}
         handleLinkSubmit={handleLinkSubmit}
       />
-      {transcriptShowing && <Video videoId={videoId}/>}
+      <ReviewFlashcardsButton
+        numCardsDue={numCardsDue}
+        handleClick={() => {
+          setFlashcardsShowing(true);
+        }}
+      />
+      {transcriptShowing && <Video videoId={videoId} />}
       {textShowing ? (
         <InformationArea
           text={wordData.text}
@@ -117,6 +134,7 @@ function PracticePage() {
           videoId={videoId}
           currentIndex={currentIndex}
           updateTranslations={updateTranslations}
+          flashcardsShowing={flashcardsShowing}
         />
       ) : (
         textShowing &&
@@ -125,6 +143,7 @@ function PracticePage() {
             text={text}
             currentIndex={currentIndex}
             updateTranslations={updateTranslations}
+            flashcardsShowing={flashcardsShowing}
           />
         )
       )}
